@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marshelinda | Digital Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #000; color: #fff; scroll-behavior: smooth; }
+        .page-section { min-height: 100vh; padding: 120px 24px; border-bottom: 1px solid #111; }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .blue-gradient-border { border-left: 4px solid #0066ff; }
+        .pill-blue { background: rgba(0, 102, 255, 0.1); border: 1px solid rgba(0, 102, 255, 0.3); color: #60a5fa; padding: 2px 10px; border-radius: 99px; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+        /* Mengubah susunan grid menjadi 2 kolom di layar medium ke atas agar berpasangan */
+        .project-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        @media (min-width: 768px) {
+            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #0066ff; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass py-5 px-8 md:px-20 flex justify-between items-center">
+        <span class="text-xl font-black text-blue-500 tracking-tighter uppercase">Marshelinda</span>
+        <div class="hidden lg:flex gap-10 text-[10px] font-black uppercase tracking-[0.2em]">
+            <a href="#profile" class="hover:text-blue-500 transition">Home</a>
+            <a href="#career" class="hover:text-blue-500 transition">Career Path</a>
+            <a href="#projects" class="hover:text-blue-500 transition">Projects</a>
+            <a href="#org" class="hover:text-blue-500 transition">Leadership</a>
+            <a href="#skills" class="hover:text-blue-500 transition">Expertise</a>
+        </div>
+    </nav>
+
+    <!-- HALAMAN 1: PROFILE (HERO) -->
+    <section id="profile" class="page-section flex items-center justify-center">
+        <div class="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <!-- Diubah menjadi 1 baris dengan ukuran font responsif yang disesuaikan -->
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 uppercase tracking-tighter italic leading-none">
+                    Marshelinda <span class="text-blue-600">Rukmana</span>
+                </h1>
+                <p class="text-slate-400 text-lg leading-relaxed mb-8 max-w-md">
+                    Fourth-semester Information Systems Technology student. I bridge the gap between technical complexity and user-centric design through creative problem-solving and impactful digital solutions.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-10">
+                    <span class="pill-blue text-xs px-4 py-2 uppercase">UI/UX Design</span>
+                    <span class="pill-blue text-xs px-4 py-2 uppercase">Project Management</span>
+                    <span class="pill-blue text-xs px-4 py-2 uppercase">Graphic Design</span>
+                    <span class="pill-blue text-xs px-4 py-2 uppercase">Copywriting</span>
+                    <span class="pill-blue text-xs px-4 py-2 uppercase">Digital Strategy</span>
+                </div>
+                <!-- Tombol Download CV Tambahan -->
+                <div>
+                    <a href="assets/CV Marshelinda.pdf" download class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider px-6 py-4 rounded-full transition duration-300 shadow-xl shadow-blue-600/20">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download CV
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <div class="w-80 h-[450px] md:w-96 md:h-[550px] bg-slate-900 rounded-[4rem] overflow-hidden border-2 border-blue-500/20 shadow-2xl relative">
+                    <img src="assets/Profile.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2: CAREER PATH (SIDE BY SIDE: EDU & INTERN) -->
+    <section id="career" class="page-section max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16">
+            
+            <!-- LEFT COLUMN: EDUCATION -->
+            <div class="space-y-12">
+                <h2 class="text-3xl font-black text-blue-500 uppercase italic mb-8 flex items-center gap-4">
+                    <span class="w-8 h-1 bg-blue-600"></span> Education
+                </h2>
+                <div class="glass p-10 rounded-[3rem] blue-gradient-border relative">
+                    <div class="absolute top-10 right-10 text-blue-500 font-black text-4xl">4.00<span class="text-xs text-slate-500"> GPA</span></div>
+                    <h3 class="text-2xl font-black uppercase">Cakrawala University</h3>
+                    <p class="text-slate-500 text-xs mb-6 uppercase font-bold tracking-widest">Mar 2025 - Mar 2029 (Expected)</p>
+                    <!-- Kalimat akademik di bawah ini telah disesuaikan dengan fokus minat kamu -->
+                    <p class="text-sm text-slate-400 leading-relaxed italic">Strengthened technical and problem-solving skills by completing hands-on academic projects focused on UI/UX Design, Project Management, Graphic Design, Copywriting, Digital Strategy, and Data Visualization.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] border-l-4 border-slate-800 opacity-60">
+                    <h3 class="text-2xl font-black uppercase">IPB University Vocational</h3>
+                    <p class="text-slate-500 text-xs mb-6 uppercase font-bold tracking-widest">Jul 2022 - Dec 2023</p>
+                    <p class="text-sm text-slate-400 leading-relaxed italic">Focused on digital communication strategies, media content production, and public relations foundations to strengthen creative distribution and stakeholder engagement.</p>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: INTERNSHIPS -->
+            <div class="space-y-6">
+                <h2 class="text-3xl font-black text-blue-500 uppercase italic mb-8 flex items-center gap-4">
+                    <span class="w-8 h-1 bg-blue-600"></span> Internships
+                </h2>
+                <!-- Intern 1 (Aktif) -->
+                <div class="glass p-8 rounded-3xl blue-gradient-border">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg uppercase tracking-tight">Graphic Design Intern</h4>
+                        <span class="text-[9px] font-black text-slate-500 uppercase">Jul 2026 - Pres</span>
+                    </div>
+                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">ACTalent Solutions Partners</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Designing recruitment-focused visual assets supporting employer branding and HR communication across digital platforms.</p>
+                </div>
+                <!-- Intern 2 (Aktif - Diubah ke List Biru) -->
+                <div class="glass p-8 rounded-3xl blue-gradient-border">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg uppercase tracking-tight">Copywriter Intern</h4>
+                        <span class="text-[9px] font-black text-slate-500 uppercase">May 2026 - Pres</span>
+                    </div>
+                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">PT. Karya Kreasi Teknologi</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Developed 10+ copywriting pieces and content plans, supporting consistent weekly content distribution to community groups.</p>
+                </div>
+                <!-- Intern 3 (Aktif - Diubah ke List Biru) -->
+                <div class="glass p-8 rounded-3xl blue-gradient-border">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg uppercase tracking-tight">Graphic Design Intern</h4>
+                        <span class="text-[9px] font-black text-slate-500 uppercase">Apr 2026 - Pres</span>
+                    </div>
+                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">Ambivers Foundation</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Designed 10+ digital assets including Instagram posts, stories, and booklets, strengthening visual communication.</p>
+                </div>
+                <!-- Intern 4 (Aktif - Diubah ke List Biru) -->
+                <div class="glass p-8 rounded-3xl blue-gradient-border">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg uppercase tracking-tight">Project Management Officer Intern</h4>
+                        <span class="text-[9px] font-black text-slate-500 uppercase">Apr 2026 - Pres</span>
+                    </div>
+                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">PT. Afbe Cahaya Kreatif</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Coordinated project execution across a 20-member cross-functional team, ensuring timely communication and task completion.</p>
+                </div>
+                <!-- Intern 5 (Selesai - Tetap List Abu-abu) -->
+                <div class="glass p-8 rounded-3xl border-l-4 border-slate-800">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg uppercase tracking-tight">Project Officer Intern</h4>
+                        <span class="text-[9px] font-black text-slate-500 uppercase">Apr - Jul 2026</span>
+                    </div>
+                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">Selaras Rasakoe Indonesia</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Monitored the production of 6 weekly Instagram contents and coordinated workflows with a 9-member team.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HALAMAN 3-4: 10 PROJECTS GALLERY (EQUAL GRID) -->
+    <section id="projects" class="page-section">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl font-black mb-20 text-center uppercase tracking-tighter italic underline decoration-blue-600">The Archive <span class="text-blue-600">Project</span></h2>
+            <div class="project-grid">
+                
+<!-- Project 1 -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/AttriGuard.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://attriguard.streamlit.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">01. AttriGuard AI System</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">An enterprise-grade monitoring system developed to analyze and mitigate employee attrition risks through an intelligent, secure, and data-driven approach. The project integrates a rule-based engine utilizing Forward Chaining with local Large Language Models (Qwen/Gemma) via Ollama API, providing robust human-in-the-loop decision support and advanced safety filtering for HR business partners.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Forward Chaining</span> <span class="pill-blue">Local LLM</span> <span class="pill-blue">Ollama API</span> <span class="pill-blue">Python DB</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/MoodBite.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://moodbite-deploy.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">02. MoodBite Wellness App</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A mobile-based wellness application developed to seamlessly align emotional well-being with personalized nutritional management, mental health support, and habit tracking. Built with a structured MVVM architecture, the project features an interactive 'Nourish Path' dashboard, local notification services, and an intuitive user-focused design to promote proactive lifestyle changes[cite: 2].</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Flutter SDK</span> <span class="pill-blue">Figma</span> <span class="pill-blue">MVVM Architecture</span> <span class="pill-blue">Provider</span>
+                    </div>
+                </div>
+
+                <!-- 3. Task Manager -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/TaskManager.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://task-manager.marshelinda.my.id/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">03. Task Manager Web</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A responsive single-page web application developed to streamline professional task management through real-time data synchronization and secure access control. The project leverages a robust frontend client backed by JWT authentication, protected routing, and custom lifecycle hooks, integrating WebSocket communication to ensure instant cross-user task updates[cite: 3].</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">React 19</span> <span class="pill-blue">Vite</span> <span class="pill-blue">Socket.IO</span> <span class="pill-blue">Axios JWT</span> <span class="pill-blue">Prisma</span>
+                    </div>
+                </div>
+
+                <!-- 4. Student Dash -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/StudentDashboard.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://marshelinda.github.io/Student-Academic-and-Mental-Health-Dashboard/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">04. Student Academic & Mental Health Dashboard</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">An interactive data visualization platform developed to uncover actionable insights regarding student lifestyles, academic workloads, mental health states, and burnout trends. Utilizing structured datasets from Kaggle, the project features comprehensive exploratory data analysis compiled via Python in Google Colab, delivering a clean and accessible HTML dashboard designed to support data-driven decisions in educational environments.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Data Visualization</span> <span class="pill-blue">Python</span> <span class="pill-blue">Google Colab</span> <span class="pill-blue">HTML Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- 5. VYBE -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/Vybe.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://www.figma.com/proto/UPSyZijHfIyp7YtoWJ4AHX/Wireframe?node-id=244-662&t=w1ezw2sUWmOnyYaf-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">05. VYBE Website</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A website developed to promote professional copywriting and content creation services through a modern, engaging, and user-focused design. The project highlights clear communication, brand storytelling, and seamless navigation to strengthen Vybe’s digital presence.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
+                    </div>
+                </div>
+
+                <!-- 6. Educational -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/CareeOn.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://www.figma.com/proto/Io44UNVzdEpLRKNEswegLm/Wireframe---Prototype-CareeOn?node-id=6-2&t=ezEHUaAQQ6AvsZJ8-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">06. CareeOn Educational App</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A digital platform designed to support students and fresh graduates in developing their careers through interactive learning, career mapping, and skill-based activities. This project focuses on enhancing user engagement and creating an intuitive, student-centered experience with a clean and modern interface.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
+                    </div>
+                </div>
+
+                <!-- 7. Shell -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/Shell.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://www.figma.com/proto/ged4mqskWptlVCagf3afQq/Tugas-UXD-Shell-Asia?node-id=0-1&t=7QPUI8xfHuWPMRPr-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">07. Shell App Redesign</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A UI/UX redesign initiative aimed at improving usability, visual appeal, and user engagement. The project focuses on enhancing navigation flow and modernizing the interface to deliver a more intuitive and seamless user experience.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
+                    </div>
+                </div>
+
+                <!-- 8. Bone -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/Bone.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://diskominfo-bone-git-master-task-5d461240.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">08. Bone Government Redesign</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A website redesign project for the Bone Regency Government, focused on improving user experience, accessibility, and visual design consistency. The result is a modern, citizen-friendly platform that makes public information easier to access and navigate.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                         <span class="pill-blue">Figma</span> <span class="pill-blue">React</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vercel</span> 
+                    </div>
+                </div>
+
+                <!-- 9. Portfolio -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition border-blue-500 bg-blue-600/5">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/Portfolio.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://portfolio-marshelinda-alpha.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">09. Personal Portfolio</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A personal website designed to showcase professional experience, skills, and creative works through a modern and responsive interface. This project emphasizes clean design, intuitive navigation, and strong personal branding to create a lasting impression on visitors.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Figma</span> <span class="pill-blue">React</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vercel</span> <span class="pill-blue">Next JS</span>
+                    </div>
+                </div>
+
+                <!-- 10. Pokemon -->
+                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
+                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
+                        <img src="assets/Pokemon.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <a href="https://pokemon-app-nine-virid.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 uppercase">10. Pokémon Website</h3>
+                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A web-based application designed to showcase various Pokémon with interactive features such as search, sorting, and detailed character information. This project focuses on creating an engaging user experience, clean, and responsive interface design.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="pill-blue">Figma</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span><span class="pill-blue">Vercel</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN BERIKUTNYA: 3 ORGANISASI -->
+    <section id="org" class="page-section max-w-7xl mx-auto">
+        <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">Leadership <span class="text-blue-500">Experience</span></h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass p-10 rounded-[3rem] border-t-4 border-blue-600">
+                <h4 class="font-black text-white text-xl uppercase mb-2">Secretary General</h4>
+                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Student Government Association (SGA) Cakrawala University (2026-PRESENT)</p>
+                <p class="text-xs text-slate-400 leading-relaxed italic">"Coordinated administrative operations across 7 divisions, ensuring efficient documentation, standardized processes, and organizational governance."</p>
+            </div>
+            <div class="glass p-10 rounded-[3rem] border-t-4 border-slate-700">
+                <h4 class="font-black text-white text-xl uppercase mb-2">Vice Head of PHDD</h4>
+                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Tax Center IPB University Vocational School (2022-2023)</p>
+                <p class="text-xs text-slate-400 leading-relaxed italic">"Led publication and communication activities for public outreach, strengthened collaboration with campus stakeholders for tax seminars."</p>
+            </div>
+            <div class="glass p-10 rounded-[3rem] border-t-4 border-slate-700">
+                <h4 class="font-black text-white text-xl uppercase mb-2">External Affairs</h4>
+                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Student Council IPB University Vocational School (2022-2023)</p>
+                <p class="text-xs text-slate-400 leading-relaxed italic">"Managed social media content planning, designed promotional materials, and strengthened organizational outreach across multiple platforms."</p>
+            </div>
+        </div>
+    </section>
+
+<!-- HALAMAN BERIKUTNYA: CORE COMPETENCIES (BUBBLE CATEGORIZED) -->
+    <section id="skills" class="page-section max-w-7xl mx-auto flex flex-col justify-center px-4 py-20">
+        <h2 class="text-4xl font-black mb-20 text-center uppercase tracking-tighter italic">Core <span class="text-blue-600">Competencies</span></h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            
+            <!-- Hard Skills Card -->
+            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
+                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
+                    <span>Hard Skills</span>
+                    <span class="text-[10px] text-slate-500 normal-case font-normal">Technical Expertise</span>
+                </h3>
+                
+                <div class="space-y-6">
+                    <!-- Sub 1 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> UI/UX Design & Research
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">UI/UX Design</span> <span class="pill-blue">User Research</span> <span class="pill-blue">User Persona</span> <span class="pill-blue">User Journey Mapping</span> <span class="pill-blue">User Flow</span> <span class="pill-blue">Information Architecture</span> <span class="pill-blue">Wireframing</span> <span class="pill-blue">Low- & High-Fidelity Prototyping</span> <span class="pill-blue">Usability Testing</span> <span class="pill-blue">Design Iteration</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Sub 2 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Product & Project Management
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">Product Requirement Analysis</span> <span class="pill-blue">Product Documentation</span>
+                        </div>
+                    </div>
+
+                    <!-- Sub 3 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Copywriting & Digital Strategy
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">UI Copywriting</span> <span class="pill-blue">Content Writing</span> <span class="pill-blue">Copywriting</span> <span class="pill-blue">Social Media Content Planning</span> <span class="pill-blue">Graphic Design</span> <span class="pill-blue">Visual Branding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills Card -->
+            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
+                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
+                    <span>Soft Skills</span>
+                    <span class="text-[10px] text-slate-500 normal-case font-normal">Core Mindset</span>
+                </h3>
+                
+                <div class="space-y-6">
+                    <!-- Sub 1 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Strategic & Product Thinking
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">User-Centered Thinking</span> <span class="pill-blue">Product Thinking</span> <span class="pill-blue">Problem Solving</span> <span class="pill-blue">Analytical Thinking</span> <span class="pill-blue">Critical Thinking</span> <span class="pill-blue">Creativity</span> <span class="pill-blue">Attention to Detail</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Sub 2 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Management & Communication
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">Cross-Functional Collaboration</span> <span class="pill-blue">Stakeholder Communication</span> <span class="pill-blue">Communication</span> <span class="pill-blue">Project Coordination</span> <span class="pill-blue">Leadership</span> <span class="pill-blue">Time Management</span> <span class="pill-blue">Adaptability</span> <span class="pill-blue">Presentation & Storytelling</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Card -->
+            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
+                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
+                    <span>Tools</span>
+                    <span class="text-[10px] text-slate-500 normal-case font-normal">Software & Systems</span>
+                </h3>
+                
+                <div class="space-y-6">
+                    <!-- Sub 1 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Design & Creative Suite
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">Figma</span> <span class="pill-blue">Canva</span> <span class="pill-blue">Excalidraw</span> <span class="pill-blue">CorelDRAW</span> <span class="pill-blue">Adobe InDesign</span> <span class="pill-blue">CapCut</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Sub 2 -->
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
+                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Management & Production
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="pill-blue">Notion</span> <span class="pill-blue">Trello</span> <span class="pill-blue">Google Workspace</span> <span class="pill-blue">Microsoft Office</span> <span class="pill-blue">Meta Business Suite</span> <span class="pill-blue">Git</span> <span class="pill-blue">GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL PAGE: CLOSING (SOCIAL LOGOS) -->
+    <section class="page-section flex flex-col items-center justify-center text-center px-4 py-24 relative overflow-hidden">
+        <!-- Efek pencahayaan latar belakang abstrak halus -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- Kalimat ajakan diubah menjadi lebih interaktif, bersih, dan modern tanpa garis bawah kaku -->
+        <h2 class="text-5xl md:text-[6.5rem] font-black mb-16 tracking-tighter uppercase italic leading-[0.95]">
+            Have an Idea? <br><span class="text-blue-600">Let's Connect.</span>
+        </h2>
+        
+        <div class="flex flex-wrap justify-center gap-8 md:gap-12 mb-20 relative z-10">
+            <!-- LinkedIn (Sudah diganti dengan SVG murni agar PASTI muncul) -->
+            <a href="https://linkedin.com/in/marshelinda-rukmana" target="_blank" class="flex flex-col items-center group">
+                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
+                    <svg class="w-8 h-8 fill-current text-white" viewBox="0 0 24 24">
+                        <path d="M22.23 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0zM7.12 20.45H3.56V9H7.12v11.45zM5.34 7.43c-1.14 0-2.06-.92-2.06-2.06 0-1.14.92-2.06 2.06-2.06 1.14 0 2.06.92 2.06 2.06 0 1.14-.92 2.06-2.06 2.06zm15.11 13.02h-3.56v-5.6c0-1.34-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.7H9.33V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29z"/>
+                    </svg>
+                </div>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">LinkedIn</span>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/marshelinda" target="_blank" class="flex flex-col items-center group">
+                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
+                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.472-4.041-1.472-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">GitHub</span>
+            </a>
+
+            <!-- Medium -->
+            <a href="https://medium.com/@marshelinda03" target="_blank" class="flex flex-col items-center group">
+                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
+                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.82 6.82 0 1113.54 12zM20.96 12c0 3.54-1.51 6.41-3.38 6.41s-3.38-2.87-3.38-6.41 1.51-6.41 3.38-6.41 3.38 2.87 3.38 6.41zM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75 1.19 2.58 1.19 5.75z"/></svg>
+                </div>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">Medium</span>
+            </a>
+
+            <!-- Email Me -->
+            <a href="mailto:marshelindarukmana@cakrawala.ac.id" target="_blank" class="flex flex-col items-center group">
+                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
+                    <i data-lucide="mail" class="w-8 h-8"></i>
+                </div>
+                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">Email Me</span>
+            </a>
+        </div>
+        <p class="text-[9px] text-slate-600 font-bold tracking-[0.8em] uppercase pt-16 border-t border-slate-900 w-full max-w-4xl relative z-10">MARSHELINDARUKMANA &bull; 2026</p>
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
