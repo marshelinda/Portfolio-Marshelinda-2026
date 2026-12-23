@@ -1,504 +1,1258 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marshelinda | Digital Archive</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #000; color: #fff; scroll-behavior: smooth; }
-        .page-section { min-height: 100vh; padding: 120px 24px; border-bottom: 1px solid #111; }
-        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .blue-gradient-border { border-left: 4px solid #0066ff; }
-        .pill-blue { background: rgba(0, 102, 255, 0.1); border: 1px solid rgba(0, 102, 255, 0.3); color: #60a5fa; padding: 2px 10px; border-radius: 99px; font-size: 9px; font-weight: 700; text-transform: uppercase; }
-        /* Mengubah susunan grid menjadi 2 kolom di layar medium ke atas agar berpasangan */
-        .project-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-        @media (min-width: 768px) {
-            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marshelinda Rukmana — UX Design, Project Coordination &amp; Creative Digital Content</title>
+  <meta name="description" content="Personal portfolio of Marshelinda Rukmana — Information Systems student specializing in UX Design, Project Coordination, and Creative &amp; Digital Content." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surfaceLight: '#F7F5F0',
+            cardLight: '#FFFFFF',
+            surfaceDark: '#141414',
+            cardDark: '#1C1C1F',
+            inkLight: '#181818',
+            inkDark: '#F7F5F0',
+            mutedLight: '#57544E',
+            mutedDark: '#A1A1AA',
+            borderLight: '#DCD7CD',
+            borderDark: '#2E2E34',
+            accentBlue: '#2563EB',
+            accentBlueBright: '#3B82F6',
+            accentAmber: '#F59E0B',
+            accentViolet: '#7C3AED',
+            accentVermilion: '#E64827',
+            accentEmerald: '#10B981'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace']
+          },
+          boxShadow: {
+            soft: '0 14px 36px -12px rgba(24, 24, 24, 0.10)',
+            glow: '0 24px 60px -15px rgba(230, 72, 39, 0.22)',
+            cardStack: '0 22px 48px -12px rgba(0, 0, 0, 0.25)'
+          }
         }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-thumb { background: #0066ff; border-radius: 10px; }
-    </style>
+      }
+    };
+  </script>
+
+  <!-- Custom CSS & Vue 3 -->
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 </head>
-<body>
+<body class="bg-surfaceLight text-inkLight dark:bg-surfaceDark dark:text-inkDark transition-colors duration-300 selection:bg-accentVermilion selection:text-white">
 
-    <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full z-50 glass py-5 px-8 md:px-20 flex justify-between items-center">
-        <span class="text-xl font-black text-blue-500 tracking-tighter uppercase">Marshelinda</span>
-        <div class="hidden lg:flex gap-10 text-[10px] font-black uppercase tracking-[0.2em]">
-            <a href="#profile" class="hover:text-blue-500 transition">Home</a>
-            <a href="#career" class="hover:text-blue-500 transition">Career Path</a>
-            <a href="#projects" class="hover:text-blue-500 transition">Projects</a>
-            <a href="#org" class="hover:text-blue-500 transition">Leadership</a>
-            <a href="#skills" class="hover:text-blue-500 transition">Expertise</a>
+  <div id="app" v-cloak>
+    <!-- Animated Background -->
+    <div class="animated-bg" aria-hidden="true">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <div class="bg-grid-moving"></div>
+    </div>
+
+    <!-- Intro Loader -->
+    <div
+      v-if="showLoader"
+      :class="['fixed inset-0 z-50 bg-surfaceLight text-inkLight dark:bg-surfaceDark dark:text-inkDark flex flex-col items-center justify-center p-6 border-b border-borderLight dark:border-borderDark intro-loader', { 'is-hidden': loaderHiding }]"
+      role="dialog"
+      aria-label="Intro Loading Screen"
+    >
+      <div class="flex flex-col items-center text-center max-w-md w-full">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.28em] text-accentVermilion mb-4">
+          MARSHELINDA RUKMANA
+        </span>
+        <div class="font-sans font-extrabold text-7xl sm:text-8xl md:text-9xl tracking-tight leading-none tabular-nums">
+          {{ loaderProgress }}%
         </div>
-    </nav>
+        <div class="w-56 sm:w-72 h-1.5 bg-black/10 dark:bg-white/15 rounded-full overflow-hidden mt-6 mb-4">
+          <div
+            class="h-full bg-accentVermilion transition-all duration-75 ease-out rounded-full"
+            :style="{ width: loaderProgress + '%' }"
+          ></div>
+        </div>
+        <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+          {{ lang === 'id' ? 'Memuat Pengalaman Portofolio...' : 'Loading Portfolio Experience...' }}
+        </p>
+      </div>
+    </div>
 
-    <!-- HALAMAN 1: PROFILE (HERO) -->
-    <section id="profile" class="page-section flex items-center justify-center">
-        <div class="max-w-6xl w-full grid lg:grid-cols-2 gap-16 items-center">
+    <!-- Header & Navbar -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4">
+      <div class="max-w-5xl mx-auto flex justify-center">
+        <nav
+          aria-label="Primary Navigation"
+          class="flex items-center gap-2 px-2.5 py-2 rounded-full bg-cardLight/85 dark:bg-cardDark/85 backdrop-blur-xl border border-borderLight dark:border-borderDark shadow-soft"
+        >
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center gap-1 rounded-full bg-zinc-900/90 dark:bg-zinc-900/90 p-1 border border-white/10">
+            <a
+              v-for="item in navItems"
+              :key="item.id"
+              :href="'#' + item.id"
+              @click="activeNav = item.id"
+              :class="activeNav === item.id ? 'bg-accentVermilion text-white' : 'text-zinc-300 hover:text-white'"
+              class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors whitespace-nowrap"
+            >
+              {{ item.label }}
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Menu -->
+          <div class="relative md:hidden">
+            <button
+              @click="isMobileMenuOpen = !isMobileMenuOpen"
+              type="button"
+              aria-label="Toggle menu"
+              class="flex items-center justify-center w-9 h-9 rounded-full bg-zinc-900/90 border border-white/10 text-white hover:bg-zinc-800 transition-colors"
+            >
+              <svg v-if="!isMobileMenuOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div
+              v-if="isMobileMenuOpen"
+              class="absolute left-0 mt-2 w-48 rounded-2xl bg-zinc-900/95 backdrop-blur-md border border-white/10 shadow-2xl p-2 flex flex-col gap-1 z-50"
+            >
+              <a
+                v-for="item in navItems"
+                :key="'mob-' + item.id"
+                :href="'#' + item.id"
+                @click="activeNav = item.id; isMobileMenuOpen = false"
+                :class="activeNav === item.id ? 'bg-accentVermilion text-white' : 'text-zinc-200 hover:bg-white/10'"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold transition-colors"
+              >
+                {{ item.label }}
+              </a>
+            </div>
+          </div>
+
+          <!-- Language Toggle -->
+          <button
+            @click="toggleLang"
+            type="button"
+            aria-label="Switch Language"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-surfaceLight dark:bg-surfaceDark border border-borderLight dark:border-borderDark hover:border-accentVermilion hover:text-accentVermilion text-inkLight dark:text-inkDark font-mono text-[10px] font-bold uppercase transition-colors cursor-pointer shrink-0"
+          >
+            {{ lang === 'id' ? 'ID' : 'EN' }}
+          </button>
+
+          <!-- Theme Toggle -->
+          <button
+            @click="toggleTheme"
+            type="button"
+            aria-label="Toggle Light and Dark Mode"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surfaceLight dark:bg-surfaceDark border border-borderLight dark:border-borderDark hover:border-accentVermilion hover:text-accentVermilion text-inkLight dark:text-inkDark text-xs font-bold transition-colors cursor-pointer shrink-0"
+          >
+            <svg v-if="isDark" class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg v-else class="w-3.5 h-3.5 text-inkLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <span class="hidden sm:inline font-mono text-[10px] font-bold uppercase">
+              {{ isDark ? 'Light' : 'Dark' }}
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" class="relative z-10">
+      <!-- Hero Section -->
+      <section class="relative min-h-screen w-full border-b border-borderLight/60 dark:border-borderDark/60 flex flex-col items-center justify-center overflow-hidden select-none">
+        <div class="relative z-20 w-full max-w-6xl mx-auto px-6 pt-24 sm:pt-28 flex flex-col sm:flex-row items-center justify-between gap-2 text-mutedLight dark:text-mutedDark font-mono text-[11px] font-bold uppercase tracking-widest">
+          <span>MARSHELINDA RUKMANA</span>
+          <span>UI/UX DESIGN &bull; PROJECT COORDINATION &bull; CREATIVE &amp; DIGITAL CONTENT</span>
+        </div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4 my-auto flex flex-col items-center justify-center py-8 sm:py-12">
+          <div class="relative w-full text-center pointer-events-none z-10">
+            <h1 class="font-sans font-extrabold text-[2.65rem] sm:text-[5rem] md:text-[6.4rem] lg:text-[7.6rem] leading-[0.95] tracking-[-0.02em] text-inkLight dark:text-inkDark uppercase">
+              <template v-if="lang === 'id'">SELAMAT DATANG<br />DI PORTOFOLIO</template>
+              <template v-else>WELCOME TO MY<br />PORTFOLIO</template>
+            </h1>
+          </div>
+
+          <div class="relative z-20 -mt-40 sm:-mt-52 md:-mt-64 flex flex-col items-center pointer-events-none">
+            <div class="hero-subject-container relative w-60 sm:w-76 md:w-84 aspect-[3/4] overflow-hidden flex items-end justify-center">
+              <img
+                src="profil.png"
+                alt="Marshelinda Rukmana"
+                class="w-full h-full object-contain object-bottom hero-subject-cutout"
+              />
+            </div>
+          </div>
+
+          <div class="relative z-20 mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#about"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-inkLight text-white dark:bg-inkDark dark:text-inkLight font-bold text-xs uppercase tracking-wider shadow-lg hover:bg-accentVermilion hover:text-white dark:hover:bg-accentVermilion dark:hover:text-white transition-all"
+            >
+              <span>{{ lang === 'id' ? 'Tentang Saya' : 'About Me' }}</span>
+              <span>↓</span>
+            </a>
+            <button
+              type="button"
+              @click="openCvModal"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surfaceLight/80 dark:bg-cardDark/80 backdrop-blur-md border border-borderLight dark:border-borderDark text-inkLight dark:text-inkDark font-bold text-xs uppercase tracking-wider hover:border-accentVermilion hover:text-accentVermilion transition-all cursor-pointer"
+            >
+              <span>{{ lang === 'id' ? 'Lihat CV' : 'View CV' }}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal-up">
+          <div class="rounded-[2rem] bg-cardLight/85 dark:bg-cardDark/85 backdrop-blur-xl border border-borderLight dark:border-borderDark p-7 sm:p-12 lg:p-14 shadow-soft">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <!-- Lanyard -->
+              <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="lanyard-stage w-full flex flex-col items-center justify-center py-2">
+                  <div
+                    id="about-lanyard-pendulum"
+                    ref="lanyardPendulum"
+                    @pointerdown="onLanyardDown"
+                    @pointermove="onLanyardMove"
+                    @pointerup="onLanyardUp"
+                    @pointercancel="onLanyardUp"
+                    class="relative flex flex-col items-center"
+                  >
+                    <div class="flex flex-col items-center pointer-events-none">
+                      <div class="w-3 h-14 bg-gradient-to-b from-zinc-800 via-zinc-900 to-black shadow-sm"></div>
+                      <div class="w-6 h-5 rounded-md bg-gradient-to-b from-zinc-300 to-zinc-600 border border-black/40 -mt-1 flex items-center justify-center shadow">
+                        <span class="w-2 h-2 rounded-full bg-zinc-900 border border-zinc-400"></span>
+                      </div>
+                    </div>
+
+                    <div class="w-[260px] sm:w-[285px] h-[360px] sm:h-[395px] -mt-1">
+                      <div :class="['lanyard-card-inner', { 'is-flipped': isLanyardFlipped }]">
+                        <!-- Front -->
+                        <div class="lanyard-face relative rounded-2xl overflow-hidden border-2 border-[#18181B] bg-[#F7F5F0] shadow-cardStack flex flex-col justify-end">
+                          <div class="absolute top-0 inset-x-0 h-10 bg-[#18181B] flex items-center justify-center z-20 border-b-4 border-[#E64827]">
+                            <div class="w-14 h-2.5 rounded-full bg-[#F7F5F0] border border-black/40"></div>
+                          </div>
+
+                          <div
+                            class="absolute inset-0 top-10 opacity-[0.08] pointer-events-none"
+                            style="background-image: linear-gradient(to right, #18181B 1px, transparent 1px), linear-gradient(to bottom, #18181B 1px, transparent 1px); background-size: 20px 20px;"
+                          ></div>
+
+                          <div class="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border-2 border-[#E64827] pointer-events-none"></div>
+                          <div class="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border border-dashed border-[#18181B]/25 pointer-events-none"></div>
+
+                          <div
+                            class="absolute top-14 left-3 w-12 h-3.5 opacity-60 pointer-events-none"
+                            style="background-image: repeating-linear-gradient(-45deg, #E64827, #E64827 3px, transparent 3px, transparent 7px);"
+                          ></div>
+                          <div
+                            class="absolute bottom-6 right-3 w-3.5 h-12 opacity-40 pointer-events-none"
+                            style="background-image: repeating-linear-gradient(-45deg, #18181B, #18181B 3px, transparent 3px, transparent 7px);"
+                          ></div>
+
+                          <div class="absolute top-14 right-3 w-3 h-3 border-t-2 border-r-2 border-[#18181B]/50 pointer-events-none"></div>
+                          <div class="absolute bottom-5 left-3 w-3 h-3 border-b-2 border-l-2 border-[#18181B]/50 pointer-events-none"></div>
+
+                          <img
+                            src="photo.png"
+                            alt="Marshelinda Rukmana"
+                            class="relative z-10 w-full h-[88%] object-contain object-bottom pointer-events-none select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]"
+                          />
+
+                          <div class="relative z-20 w-full h-2.5 bg-[#E64827] border-t-2 border-[#18181B]"></div>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="lanyard-face lanyard-back rounded-2xl border border-black/15 dark:border-white/20 bg-[#141416] text-white shadow-cardStack p-6 flex flex-col justify-between">
+                          <div>
+                            <div class="mx-auto w-12 h-2 rounded-full bg-white/15 border border-white/25 mb-5"></div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                              <span class="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-accentVermilion">
+                                ID PASS // 2026
+                              </span>
+                              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-accentEmerald/15 text-accentEmerald font-mono text-[9px] font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accentEmerald animate-pulse"></span>
+                                OPEN
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="space-y-3 font-mono text-[11px]">
+                            <div class="flex justify-between gap-2 border-b border-white/5 pb-2">
+                              <span class="text-white/45">{{ lang === 'id' ? 'DOMISILI' : 'BASED IN' }}</span>
+                              <span class="font-bold text-white">Bogor, Indonesia</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-white/5 pb-2">
+                              <span class="text-white/45">{{ lang === 'id' ? 'KETERSEDIAAN' : 'AVAILABILITY' }}</span>
+                              <span class="font-bold text-white">Internship / Project</span>
+                            </div>
+                            <div class="flex justify-between gap-2 border-b border-white/5 pb-2">
+                              <span class="text-white/45">{{ lang === 'id' ? 'SISTEM KERJA' : 'WORK MODE' }}</span>
+                              <span class="font-bold text-white">Remote &amp; Onsite</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                              <span class="text-white/45">{{ lang === 'id' ? 'BAHASA' : 'LANGUAGES' }}</span>
+                              <span class="font-bold text-white">ID &bull; EN</span>
+                            </div>
+                          </div>
+
+                          <div class="pt-4 border-t border-white/10 flex flex-col items-center gap-1.5">
+                            <div class="w-full h-9 flex items-stretch justify-between gap-[2px] opacity-80">
+                              <span class="w-[3px] bg-white"></span>
+                              <span class="w-[1px] bg-white"></span>
+                              <span class="w-[4px] bg-white"></span>
+                              <span class="w-[2px] bg-white"></span>
+                              <span class="w-[1px] bg-white"></span>
+                              <span class="w-[5px] bg-white"></span>
+                              <span class="w-[2px] bg-white"></span>
+                              <span class="w-[3px] bg-white"></span>
+                              <span class="w-[1px] bg-white"></span>
+                              <span class="w-[4px] bg-white"></span>
+                              <span class="w-[2px] bg-white"></span>
+                              <span class="w-[5px] bg-white"></span>
+                              <span class="w-[1px] bg-white"></span>
+                              <span class="w-[3px] bg-white"></span>
+                              <span class="w-[2px] bg-white"></span>
+                              <span class="w-[4px] bg-white"></span>
+                              <span class="w-[1px] bg-white"></span>
+                              <span class="w-[3px] bg-white"></span>
+                              <span class="w-[2px] bg-white"></span>
+                            </div>
+                            <span class="font-mono text-[9px] font-bold tracking-[0.25em] text-white/45">
+                              MR-2026-PORTFOLIO
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark mt-4 text-center">
+                    {{ lang === 'id' ? 'Geser untuk mengayun • Klik kartu untuk membalik' : 'Drag to swing • Click card to flip' }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bio -->
+              <div class="lg:col-span-7">
+                <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-accentVermilion block mb-2">
+                  {{ lang === 'id' ? '01 / TENTANG SAYA' : '01 / ABOUT ME' }}
+                </span>
+                <h2 class="font-extrabold text-3xl sm:text-5xl text-inkLight dark:text-white tracking-tight mb-4">
+                  <template v-if="lang === 'id'">Tentang <span class="text-accentVermilion">Saya</span></template>
+                  <template v-else>About <span class="text-accentVermilion">Me</span></template>
+                </h2>
+                <div class="border-l-4 border-accentVermilion pl-4 py-1 mb-6">
+                  <p class="font-bold text-lg sm:text-xl text-inkLight dark:text-white leading-snug">
+                    {{ lang === 'id'
+                      ? 'Menjembatani empati pengguna, koordinasi proyek terstruktur, dan konten digital yang bermakna.'
+                      : 'Bridging user empathy, structured project coordination, and meaningful digital content.'
+                    }}
+                  </p>
+                </div>
+
+                <div class="space-y-4 text-sm sm:text-base text-mutedLight dark:text-mutedDark leading-relaxed mb-8">
+                  <template v-if="lang === 'id'">
+                    <p>
+                      <strong class="text-inkLight dark:text-white font-bold">Marshelinda Rukmana</strong> adalah mahasiswa S1 <strong class="text-inkLight dark:text-white font-bold">Teknologi Sistem Informasi</strong> di Cakrawala University dengan ±2 tahun pengalaman di bidang proyek kreatif, desain visual, koordinasi proyek, dan pengembangan konten digital.
+                    </p>
+                    <p>
+                      Berfokus pada desain berpusat pada pengguna, desain UI/UX, komunikasi visual, dan manajemen proyek. Antusias terhadap berpikir analitis, kolaborasi lintas fungsi, serta membangun solusi digital berdampak yang memberikan nilai nyata bagi pengguna dan bisnis.
+                    </p>
+                  </template>
+                  <template v-else>
+                    <p>
+                      <strong class="text-inkLight dark:text-white font-bold">Marshelinda Rukmana</strong> is an <strong class="text-inkLight dark:text-white font-bold">Information Systems Technology</strong> undergraduate student at Cakrawala University with ±2 years of experience in creative projects, visual design, project coordination, and digital content development.
+                    </p>
+                    <p>
+                      Specializing in user-centered design, UI/UX design, visual communication, and project management. Passionate about analytical thinking, cross-functional collaboration, and building impactful digital solutions that deliver real value to users and businesses.
+                    </p>
+                  </template>
+                </div>
+
+                <div ref="statsTrigger" class="grid grid-cols-3 gap-4 sm:gap-8 py-6 border-y border-borderLight dark:border-borderDark mb-8">
+                  <div>
+                    <div class="font-extrabold text-3xl sm:text-5xl text-accentVermilion leading-none">{{ statGpa }}</div>
+                    <p class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark mt-2">
+                      {{ lang === 'id' ? 'IPK / 4.00' : 'GPA / 4.00' }}
+                    </p>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-3xl sm:text-5xl text-inkLight dark:text-white leading-none">{{ statAreas }}</div>
+                    <p class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark mt-2">
+                      {{ lang === 'id' ? 'Pilar Utama' : 'Core Pillars' }}
+                    </p>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-3xl sm:text-5xl text-inkLight dark:text-white leading-none">{{ statWorks }}</div>
+                    <p class="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark mt-2">
+                      {{ lang === 'id' ? 'Pengalaman Kerja' : 'Work Experiences' }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Works & Internships Section -->
+      <section id="works" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+            <span class="inline-block px-4 py-1.5 rounded-full border border-accentVermilion/30 bg-accentVermilion/10 font-mono text-xs font-bold uppercase tracking-widest text-accentVermilion mb-3">
+              {{ lang === 'id' ? '02 / KERJA & MAGANG' : '02 / WORKS & INTERNSHIPS' }}
+            </span>
+            <h2 class="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-inkLight dark:text-white tracking-tight leading-tight mb-4">
+              <template v-if="lang === 'id'">Cara Saya Menciptakan <span class="text-accentVermilion">Dampak</span></template>
+              <template v-else>How I Create <span class="text-accentVermilion">Impact</span></template>
+            </h2>
+            <p class="text-sm sm:text-base text-mutedLight dark:text-mutedDark">
+              {{ lang === 'id'
+                ? 'Lima pengalaman magang profesional yang memperkuat keahlian saya dalam koordinasi proyek, desain grafis, dan copywriting digital. Klik kartu untuk melihat kontribusi.'
+                : 'Five professional internship experiences that strengthened my expertise in project coordination, graphic design, and digital copywriting. Click any card to inspect contributions.'
+              }}
+            </p>
+          </div>
+
+          <div class="reveal-up grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-0 items-stretch">
+            <button
+              v-for="(w, idx) in works"
+              :key="w.id"
+              type="button"
+              @click="openWorkModal(w)"
+              :style="{ backgroundColor: w.cardBg, color: w.cardText }"
+              :class="['fanned-work-card text-left rounded-[1.65rem] p-6 shadow-cardStack border border-black/10 flex flex-col justify-between min-h-[300px] cursor-pointer lg:-mx-1.5', w.rotateClass]"
+            >
+              <div>
+                <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider opacity-90">
+                  <span>0{{ idx + 1 }}</span>
+                  <span>{{ w.pillar }}</span>
+                </div>
+                <div class="my-5 opacity-95" v-html="getPillarSvg(w.pillar, w.cardText)"></div>
+                <h3 class="font-extrabold text-xl sm:text-2xl leading-tight">{{ w.company }}</h3>
+                <p class="font-mono text-[11px] font-bold uppercase tracking-wider opacity-90 mt-2">{{ w.role }}</p>
+              </div>
+              <div class="mt-6 pt-3 border-t border-current/25 flex items-center justify-between font-mono text-[11px] font-bold">
+                <span>{{ lang === 'id' ? 'Lihat Detail' : 'View Details' }}</span>
+                <span>→</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-accentVermilion block mb-3">
+              {{ lang === 'id' ? '03 / KAPABILITAS & TOOLS' : '03 / CAPABILITIES & TOOLKIT' }}
+            </span>
+            <h2 class="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-inkLight dark:text-white tracking-tight leading-tight mb-3">
+              <template v-if="lang === 'id'"><span class="text-accentVermilion">Keahlian</span> &amp; Tools Saya</template>
+              <template v-else>My <span class="text-accentVermilion">Skills</span> &amp; Tools</template>
+            </h2>
+            <p class="text-sm sm:text-base text-mutedLight dark:text-mutedDark">
+              {{ lang === 'id'
+                ? 'Klik salah satu dari tiga folder domain di bawah untuk melihat tingkat keahlian dan software tools.'
+                : 'Click any of the three domain folders below to inspect skill proficiency levels and software tools.'
+              }}
+            </p>
+          </div>
+
+          <div class="reveal-up grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
+            <button
+              v-for="folder in skillFolders"
+              :key="folder.key"
+              type="button"
+              @click="toggleSkillFolder(folder.key)"
+              :class="['folder-wrapper group text-left focus:outline-none cursor-pointer', { 'is-open': activeFolder === folder.key }]"
+            >
+              <div class="relative pt-10">
+                <div :class="['absolute top-2 left-0 w-32 h-10 rounded-t-2xl bg-zinc-800 transition-colors', folder.tabHover]"></div>
+                <div class="relative rounded-[1.75rem] rounded-tl-none bg-[#18181B] p-5 pt-12 shadow-cardStack">
+                  <div :class="['folder-doc-left absolute -top-3 left-5 right-24 h-20 rounded-xl p-3 shadow-md', folder.docLeftClass]">
+                    <span class="font-mono text-[9px] font-bold uppercase block">{{ folder.docLeftTag }}</span>
+                    <span class="font-extrabold text-base">{{ folder.docLeftTitle }}</span>
+                  </div>
+                  <div class="folder-doc-right absolute -top-4 left-24 right-5 h-20 rounded-xl bg-white text-inkLight border border-black/10 p-3 shadow-md">
+                    <span :class="['font-mono text-[9px] font-bold uppercase block', folder.docRightColor]">{{ folder.docRightTag }}</span>
+                    <span class="font-extrabold text-base">{{ folder.docRightTitle }}</span>
+                  </div>
+                  <div class="folder-front-flap relative z-10 rounded-2xl bg-gradient-to-b from-[#27272A] to-[#141416] border border-white/15 p-6 text-white shadow-xl flex items-end justify-between">
+                    <div>
+                      <span :class="['font-mono text-[10px] font-bold uppercase tracking-widest block mb-1', folder.labelColor]">{{ folder.folderNum }}</span>
+                      <h3 class="font-extrabold text-2xl sm:text-3xl text-white leading-none">{{ folder.title }}</h3>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-mono text-sm font-bold transition-colors">
+                      {{ activeFolder === folder.key ? '−' : '+' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-up">
             <div>
-                <!-- Diubah menjadi 1 baris dengan ukuran font responsif yang disesuaikan -->
-                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 uppercase tracking-tighter italic leading-none">
-                    Marshelinda <span class="text-blue-600">Rukmana</span>
-                </h1>
-                <p class="text-slate-400 text-lg leading-relaxed mb-8 max-w-md">
-                    Fourth-semester Information Systems Technology student. I bridge the gap between technical complexity and user-centric design through creative problem-solving and impactful digital solutions.
+              <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-accentVermilion block mb-2">
+                {{ lang === 'id' ? '04 / PROYEK & PENGALAMAN' : '04 / PROJECTS & EXPERIENCE' }}
+              </span>
+              <h2 class="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-inkLight dark:text-white tracking-tight leading-none">
+                <template v-if="lang === 'id'">Galeri <span class="text-accentVermilion">Karya</span></template>
+                <template v-else>Work <span class="text-accentVermilion">Gallery</span></template>
+              </h2>
+              <p class="text-sm sm:text-base text-mutedLight dark:text-mutedDark mt-2">
+                {{ lang === 'id'
+                  ? 'Kumpulan studi kasus desain UX, redesign aplikasi mobile, sistem informasi, dan proyek web interaktif.'
+                  : 'A curated collection of UX Design case studies, mobile app redesigns, information systems, and interactive web projects.'
+                }}
+              </p>
+            </div>
+
+            <div class="inline-flex items-center p-1 rounded-full bg-surfaceLight/80 dark:bg-surfaceDark/80 backdrop-blur-md border border-borderLight dark:border-borderDark self-start sm:self-end">
+              <button
+                @click="projectView = 'carousel'"
+                type="button"
+                :class="['px-4 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer', projectView === 'carousel' ? 'bg-accentVermilion text-white' : 'text-mutedLight dark:text-mutedDark']"
+              >
+                {{ lang === 'id' ? 'Carousel Galeri' : 'Gallery Carousel' }}
+              </button>
+              <button
+                @click="projectView = 'grid'"
+                type="button"
+                :class="['px-4 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer', projectView === 'grid' ? 'bg-accentVermilion text-white' : 'text-mutedLight dark:text-mutedDark']"
+              >
+                {{ lang === 'id' ? `Semua Proyek (${projects.length})` : `All Projects (${projects.length})` }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel Mode -->
+          <div v-if="projectView === 'carousel'">
+            <div class="coverflow-stage relative w-full h-[290px] sm:h-[340px] flex items-center justify-center my-4">
+              <div
+                v-for="(proj, idx) in projects"
+                :key="proj.id"
+                :style="getCoverflowStyle(idx)"
+                @click="idx === activeProjectIdx ? openProjectModal(proj) : activeProjectIdx = idx"
+                :class="['coverflow-item w-[270px] sm:w-[370px] h-[230px] sm:h-[270px] rounded-[1.5rem] p-6 shadow-cardStack cursor-pointer flex flex-col justify-between border border-white/15', proj.cardTheme]"
+              >
+                <div class="my-auto">
+                  <h3 class="font-extrabold text-2xl sm:text-3xl leading-tight mb-3">{{ proj.title }}</h3>
+                  <p class="text-xs sm:text-sm opacity-90 leading-relaxed line-clamp-4">{{ proj.shortDesc }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-center mt-6 px-4">
+              <h3 class="font-extrabold text-2xl sm:text-3xl text-inkLight dark:text-white mb-2">{{ projects[activeProjectIdx].title }}</h3>
+              <p class="text-sm text-mutedLight dark:text-mutedDark leading-relaxed">{{ projects[activeProjectIdx].shortDesc }}</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 mt-6">
+              <button
+                @click="prevProject"
+                type="button"
+                aria-label="Previous Project"
+                class="w-11 h-11 rounded-full bg-surfaceLight/80 dark:bg-surfaceDark/80 border border-borderLight dark:border-borderDark hover:bg-accentVermilion hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer"
+              >
+                ←
+              </button>
+              <div class="flex items-center gap-1.5 px-3">
+                <button
+                  v-for="(proj, idx) in projects"
+                  :key="'dot-' + proj.id"
+                  @click="activeProjectIdx = idx"
+                  type="button"
+                  :class="['h-2 rounded-full transition-all cursor-pointer', idx === activeProjectIdx ? 'w-6 bg-accentBlueBright' : 'w-2 bg-black/25 dark:bg-white/25 hover:bg-accentBlueBright']"
+                ></button>
+              </div>
+              <button
+                @click="nextProject"
+                type="button"
+                aria-label="Next Project"
+                class="w-11 h-11 rounded-full bg-surfaceLight/80 dark:bg-surfaceDark/80 border border-borderLight dark:border-borderDark hover:bg-accentVermilion hover:text-white flex items-center justify-center font-bold transition-colors cursor-pointer"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Mode -->
+          <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <article
+              v-for="proj in projects"
+              :key="proj.id"
+              @click="openProjectModal(proj)"
+              class="rounded-[1.75rem] bg-cardLight/85 dark:bg-cardDark/85 backdrop-blur-md border border-black/10 dark:border-white/10 p-6 flex flex-col justify-between hover:border-accentBlueBright hover:shadow-glow transition-all cursor-pointer"
+            >
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-accentVermilion block mb-2">{{ proj.category }}</span>
+                <h3 class="font-extrabold text-xl text-inkLight dark:text-white mb-2">{{ proj.title }}</h3>
+                <p class="text-sm text-mutedLight dark:text-mutedDark leading-relaxed">{{ proj.shortDesc }}</p>
+              </div>
+              <a
+                v-if="proj.link"
+                :href="proj.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click.stop
+                class="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-accentVermilion hover:underline"
+              >
+                <span>{{ proj.linkLabel || (lang === 'id' ? 'Buka Proyek' : 'Open Project') }}</span>
+                <span>↗</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organizations Section -->
+      <section id="organizations" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal-up space-y-6">
+          <!-- Top Row (01 - 03) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <button
+              v-for="(org, idx) in organizations.slice(0, 3)"
+              :key="org.id"
+              type="button"
+              @click="openOrgModal(org)"
+              :class="[
+                'w-full text-left rounded-[1.5rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-5 shadow-soft hover:border-accentVermilion hover:scale-[1.02] transition-all cursor-pointer',
+                idx === 0 ? 'lg:-rotate-1' : idx === 1 ? 'lg:rotate-1' : 'lg:-rotate-2'
+              ]"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+                  {{ String(idx + 1).padStart(2, '0') }} // ORG
+                </span>
+                <span
+                  class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold text-white"
+                  :style="{ backgroundColor: org.accent }"
+                >
+                  {{ org.shortName.split(' ')[0].toUpperCase() }}
+                </span>
+              </div>
+              <h3 class="font-extrabold text-base sm:text-lg text-inkLight dark:text-white leading-snug mb-1">
+                {{ org.shortName }}
+              </h3>
+              <p class="font-mono text-[10px] font-bold text-accentVermilion uppercase tracking-wider mb-1">
+                {{ org.role }}
+              </p>
+              <p class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">
+                {{ org.period }} &bull; {{ lang === 'id' ? 'Klik untuk detail →' : 'Click for details →' }}
+              </p>
+            </button>
+          </div>
+
+          <!-- Middle Row (04 - 05 | Heading | 06 - 07) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 space-y-5">
+              <button
+                v-for="(org, idx) in organizations.slice(3, 5)"
+                :key="org.id"
+                type="button"
+                @click="openOrgModal(org)"
+                :class="[
+                  'w-full text-left rounded-[1.5rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-5 shadow-soft hover:border-accentVermilion hover:scale-[1.02] transition-all cursor-pointer',
+                  idx === 0 ? 'lg:-rotate-2' : 'lg:rotate-1'
+                ]"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+                    {{ String(idx + 4).padStart(2, '0') }} // ORG
+                  </span>
+                  <span
+                    class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold text-white"
+                    :style="{ backgroundColor: org.accent }"
+                  >
+                    {{ org.shortName.split(' ')[0].toUpperCase() }}
+                  </span>
+                </div>
+                <h3 class="font-extrabold text-base sm:text-lg text-inkLight dark:text-white leading-snug mb-1">
+                  {{ org.shortName }}
+                </h3>
+                <p class="font-mono text-[10px] font-bold text-accentVermilion uppercase tracking-wider mb-1">
+                  {{ org.role }}
                 </p>
-                <div class="flex flex-wrap gap-3 mb-10">
-                    <span class="pill-blue text-xs px-4 py-2 uppercase">UI/UX Design</span>
-                    <span class="pill-blue text-xs px-4 py-2 uppercase">Project Management</span>
-                    <span class="pill-blue text-xs px-4 py-2 uppercase">Graphic Design</span>
-                    <span class="pill-blue text-xs px-4 py-2 uppercase">Copywriting</span>
-                    <span class="pill-blue text-xs px-4 py-2 uppercase">Digital Strategy</span>
-                </div>
-                <!-- Tombol Download CV Tambahan -->
-                <div>
-                    <a href="assets/CV Marshelinda.pdf" download class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider px-6 py-4 rounded-full transition duration-300 shadow-xl shadow-blue-600/20">
-                        <i data-lucide="download" class="w-4 h-4"></i> Download CV
-                    </a>
-                </div>
-            </div>
-            <div class="flex justify-center">
-                <div class="w-80 h-[450px] md:w-96 md:h-[550px] bg-slate-900 rounded-[4rem] overflow-hidden border-2 border-blue-500/20 shadow-2xl relative">
-                    <img src="assets/Profile.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- HALAMAN 2: CAREER PATH (SIDE BY SIDE: EDU & INTERN) -->
-    <section id="career" class="page-section max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-2 gap-16">
-            
-            <!-- LEFT COLUMN: EDUCATION -->
-            <div class="space-y-12">
-                <h2 class="text-3xl font-black text-blue-500 uppercase italic mb-8 flex items-center gap-4">
-                    <span class="w-8 h-1 bg-blue-600"></span> Education
-                </h2>
-                <div class="glass p-10 rounded-[3rem] blue-gradient-border relative">
-                    <div class="absolute top-10 right-10 text-blue-500 font-black text-4xl">3.95<span class="text-xs text-slate-500"> GPA</span></div>
-                    <h3 class="text-2xl font-black uppercase">Cakrawala University</h3>
-                    <p class="text-slate-500 text-xs mb-6 uppercase font-bold tracking-widest">Mar 2025 - Mar 2029 (Expected)</p>
-                    <!-- Kalimat akademik di bawah ini telah disesuaikan dengan fokus minat kamu -->
-                    <p class="text-sm text-slate-400 leading-relaxed italic">Strengthened technical and problem-solving skills by completing hands-on academic projects focused on UI/UX Design, Project Management, Graphic Design, Copywriting, Digital Strategy, and Data Visualization.</p>
-                </div>
-                <div class="glass p-10 rounded-[3rem] border-l-4 border-slate-800 opacity-60">
-                    <h3 class="text-2xl font-black uppercase">IPB University Vocational</h3>
-                    <p class="text-slate-500 text-xs mb-6 uppercase font-bold tracking-widest">Jul 2022 - Dec 2023</p>
-                    <p class="text-sm text-slate-400 leading-relaxed italic">Focused on digital communication strategies, media content production, and public relations foundations to strengthen creative distribution and stakeholder engagement.</p>
-                </div>
+                <p class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">
+                  {{ org.period }} &bull; {{ lang === 'id' ? 'Klik untuk detail →' : 'Click for details →' }}
+                </p>
+              </button>
             </div>
 
-
-            <!-- RIGHT COLUMN: INTERNSHIPS -->
-            <div class="space-y-6">
-                <h2 class="text-3xl font-black text-blue-500 uppercase italic mb-8 flex items-center gap-4">
-                    <span class="w-8 h-1 bg-blue-600"></span> Internships
-                </h2>
-
-                <!-- Intern 1 (Active) -->
-                <div class="glass p-8 rounded-3xl blue-gradient-border">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-lg uppercase tracking-tight">Graphic Design Intern</h4>
-                        <span class="text-[9px] font-black text-slate-500 uppercase">Jul 2026 - Present</span>
-                    </div>
-                    <p class="text-blue-500 text-[10px] font-bold mb-4 uppercase tracking-widest">
-                        ACTalent Solutions Partners
-                    </p>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Developed recruitment-focused visual assets for digital platforms, supporting employer branding and HR communication. Created marketing materials using Canva and collaborated with internal stakeholders to support talent acquisition initiatives.
-                    </p>
-                </div>
-
-                <!-- Intern 2 (Completed) -->
-                <div class="glass p-8 rounded-3xl border-l-4 border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-lg uppercase tracking-tight text-slate-400">Copywriter Intern</h4>
-                        <span class="text-[9px] font-black text-slate-500 uppercase">May - Nov 2026</span>
-                    </div>
-                    <p class="text-slate-500 text-[10px] font-bold mb-4 uppercase tracking-widest">
-                        PT. Karya Kreasi Teknologi
-                    </p>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Produced 20+ copywriting materials and content plans for weekly community distribution. Created Canva-based marketing content and organized publication schedules using Google Workspace and spreadsheets.
-                    </p>
-                </div>
-
-                <!-- Intern 3 (Completed) -->
-                <div class="glass p-8 rounded-3xl border-l-4 border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-lg uppercase tracking-tight text-slate-400">Project Officer Intern</h4>
-                        <span class="text-[9px] font-black text-slate-500 uppercase">Aug - Nov 2026</span>
-                    </div>
-                    <p class="text-slate-500 text-[10px] font-bold mb-4 uppercase tracking-widest">
-                        Indonesian Development Education and Leadership (IDEAL)
-                    </p>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Developed Terms of Reference (ToR) and proposals for Leadership Bootcamp, managed event correspondence and documentation, and coordinated speaker outreach and stakeholder communication. Actively supported event coordination and program implementation.
-                    </p>
-                </div>
-
-                <!-- Intern 4 (Completed) -->
-                <div class="glass p-8 rounded-3xl border-l-4 border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-lg uppercase tracking-tight text-slate-400">Graphic Design Intern</h4>
-                        <span class="text-[9px] font-black text-slate-500 uppercase">Apr - Oct 2026</span>
-                    </div>
-                    <p class="text-slate-500 text-[10px] font-bold mb-4 uppercase tracking-widest">
-                        Ambivers Foundation
-                    </p>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Designed 20+ digital assets, including Instagram posts, stories, presentation slides, and booklets for educational and community programs. Collaborated with the creative team while maintaining consistent branding and visual quality.
-                    </p>
-                </div>
-
-                <!-- Intern 5 (Completed) -->
-                <div class="glass p-8 rounded-3xl border-l-4 border-slate-700">
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-lg uppercase tracking-tight text-slate-400">Project Officer Intern</h4>
-                        <span class="text-[9px] font-black text-slate-500 uppercase">Apr - Jul 2026</span>
-                    </div>
-                    <p class="text-slate-500 text-[10px] font-bold mb-4 uppercase tracking-widest">
-                        Selaras Rasakoe Indonesia
-                    </p>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Monitored the production and publication of 6 weekly Instagram content pieces across posts, carousels, and Reels. Coordinated workflows within a 9-member team and tracked project progress and documentation.
-                    </p>
-                </div>
+            <div class="lg:col-span-4 rounded-[2rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-8 text-center shadow-soft">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-mutedLight dark:text-mutedDark block mb-2">
+                {{ lang === 'id' ? '05 // ORGANISASI & KEPEMIMPINAN' : '05 // ORGANIZATIONS & LEADERSHIP' }}
+              </span>
+              <h2 class="font-extrabold text-3xl sm:text-4xl text-inkLight dark:text-white leading-tight mb-4">
+                Events &amp; <span class="text-accentVermilion">Milestones</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-mutedLight dark:text-mutedDark leading-relaxed mb-6">
+                {{ lang === 'id'
+                  ? `Kepemimpinan mahasiswa, koordinasi program lintas divisi, dan tata kelola institusi di ${organizations.length} organisasi & kepanitiaan.`
+                  : `Student leadership, cross-division program coordination, and institutional governance across ${organizations.length} organizations & committees.`
+                }}
+              </p>
+              <span class="inline-block px-4 py-1.5 rounded-full bg-surfaceLight dark:bg-white/10 font-mono text-[10px] font-bold uppercase tracking-widest text-inkLight dark:text-white">
+                {{ String(organizations.length).padStart(2, '0') }} {{ lang === 'id' ? 'Organisasi' : 'Featured Organizations' }}
+              </span>
             </div>
 
-        </div>
-    </section>
-
-    <!-- HALAMAN 3-4: 10 PROJECTS GALLERY (EQUAL GRID) -->
-    <section id="projects" class="page-section">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-5xl font-black mb-20 text-center uppercase tracking-tighter italic underline decoration-blue-600">The Archive <span class="text-blue-600">Project</span></h2>
-            <div class="project-grid">
-                
-<!-- Project 1 -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/AttriGuard.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://attriguard.streamlit.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">01. AttriGuard AI System</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">An enterprise-grade monitoring system developed to analyze and mitigate employee attrition risks through an intelligent, secure, and data-driven approach. The project integrates a rule-based engine utilizing Forward Chaining with local Large Language Models (Qwen/Gemma) via Ollama API, providing robust human-in-the-loop decision support and advanced safety filtering for HR business partners.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Forward Chaining</span> <span class="pill-blue">Local LLM</span> <span class="pill-blue">Ollama API</span> <span class="pill-blue">Python DB</span>
-                    </div>
+            <div class="lg:col-span-4 space-y-5">
+              <button
+                v-for="(org, idx) in organizations.slice(5, 7)"
+                :key="org.id"
+                type="button"
+                @click="openOrgModal(org)"
+                :class="[
+                  'w-full text-left rounded-[1.5rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-5 shadow-soft hover:border-accentVermilion hover:scale-[1.02] transition-all cursor-pointer',
+                  idx === 0 ? 'lg:rotate-2' : 'lg:-rotate-1'
+                ]"
+              >
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+                    {{ String(idx + 6).padStart(2, '0') }} // ORG
+                  </span>
+                  <span
+                    class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold text-white"
+                    :style="{ backgroundColor: org.accent }"
+                  >
+                    {{ org.shortName.split(' ')[0].toUpperCase() }}
+                  </span>
                 </div>
-
-                <!-- Project 2 -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/MoodBite.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://moodbite-deploy.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">02. MoodBite Wellness App</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A mobile-based wellness application developed to seamlessly align emotional well-being with personalized nutritional management, mental health support, and habit tracking. Built with a structured MVVM architecture, the project features an interactive 'Nourish Path' dashboard, local notification services, and an intuitive user-focused design to promote proactive lifestyle changes[cite: 2].</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Flutter SDK</span> <span class="pill-blue">Figma</span> <span class="pill-blue">MVVM Architecture</span> <span class="pill-blue">Provider</span>
-                    </div>
-                </div>
-
-                <!-- 3. Task Manager -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/TaskManager.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://task-manager.marshelinda.my.id/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">03. Task Manager Web</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A responsive single-page web application developed to streamline professional task management through real-time data synchronization and secure access control. The project leverages a robust frontend client backed by JWT authentication, protected routing, and custom lifecycle hooks, integrating WebSocket communication to ensure instant cross-user task updates[cite: 3].</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">React 19</span> <span class="pill-blue">Vite</span> <span class="pill-blue">Socket.IO</span> <span class="pill-blue">Axios JWT</span> <span class="pill-blue">Prisma</span>
-                    </div>
-                </div>
-
-                <!-- 4. Student Dash -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/StudentDashboard.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://marshelinda.github.io/Student-Academic-and-Mental-Health-Dashboard/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">04. Student Academic & Mental Health Dashboard</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">An interactive data visualization platform developed to uncover actionable insights regarding student lifestyles, academic workloads, mental health states, and burnout trends. Utilizing structured datasets from Kaggle, the project features comprehensive exploratory data analysis compiled via Python in Google Colab, delivering a clean and accessible HTML dashboard designed to support data-driven decisions in educational environments.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Data Visualization</span> <span class="pill-blue">Python</span> <span class="pill-blue">Google Colab</span> <span class="pill-blue">HTML Dashboard</span>
-                    </div>
-                </div>
-
-                <!-- 5. VYBE -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/Vybe.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://www.figma.com/proto/UPSyZijHfIyp7YtoWJ4AHX/Wireframe?node-id=244-662&t=w1ezw2sUWmOnyYaf-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">05. VYBE Website</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A website developed to promote professional copywriting and content creation services through a modern, engaging, and user-focused design. The project highlights clear communication, brand storytelling, and seamless navigation to strengthen Vybe’s digital presence.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
-                    </div>
-                </div>
-
-                <!-- 6. Educational -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/CareeOn.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://www.figma.com/proto/Io44UNVzdEpLRKNEswegLm/Wireframe---Prototype-CareeOn?node-id=6-2&t=ezEHUaAQQ6AvsZJ8-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">06. CareeOn Educational App</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A digital platform designed to support students and fresh graduates in developing their careers through interactive learning, career mapping, and skill-based activities. This project focuses on enhancing user engagement and creating an intuitive, student-centered experience with a clean and modern interface.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
-                    </div>
-                </div>
-
-                <!-- 7. Shell -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/Shell.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://www.figma.com/proto/ged4mqskWptlVCagf3afQq/Tugas-UXD-Shell-Asia?node-id=0-1&t=7QPUI8xfHuWPMRPr-1" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">07. Shell App Redesign</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A UI/UX redesign initiative aimed at improving usability, visual appeal, and user engagement. The project focuses on enhancing navigation flow and modernizing the interface to deliver a more intuitive and seamless user experience.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Excalidraw</span> <span class="pill-blue">Figma</span>
-                    </div>
-                </div>
-
-                <!-- 8. Bone -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/Bone.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://diskominfo-bone-git-master-task-5d461240.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">08. Bone Government Redesign</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A website redesign project for the Bone Regency Government, focused on improving user experience, accessibility, and visual design consistency. The result is a modern, citizen-friendly platform that makes public information easier to access and navigate.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                         <span class="pill-blue">Figma</span> <span class="pill-blue">React</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vercel</span> 
-                    </div>
-                </div>
-
-                <!-- 9. Portfolio -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition border-blue-500 bg-blue-600/5">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/Portfolio.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://portfolio-marshelinda-alpha.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">09. Personal Portfolio</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A personal website designed to showcase professional experience, skills, and creative works through a modern and responsive interface. This project emphasizes clean design, intuitive navigation, and strong personal branding to create a lasting impression on visitors.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Figma</span> <span class="pill-blue">React</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vercel</span> <span class="pill-blue">Next JS</span>
-                    </div>
-                </div>
-
-                <!-- 10. Pokemon -->
-                <div class="glass p-5 rounded-[2.5rem] flex flex-col group transition hover:border-blue-500">
-                    <div class="aspect-video bg-slate-900 rounded-3xl mb-6 overflow-hidden relative">
-                        <img src="assets/Pokemon.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
-                        <a href="https://pokemon-app-nine-virid.vercel.app/" target="_blank" class="absolute bottom-4 right-4 bg-blue-600 p-2 rounded-full"><i data-lucide="external-link" class="w-4 h-4"></i></a>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2 uppercase">10. Pokémon Website</h3>
-                    <p class="text-[10px] text-slate-500 mb-6 leading-relaxed">A web-based application designed to showcase various Pokémon with interactive features such as search, sorting, and detailed character information. This project focuses on creating an engaging user experience, clean, and responsive interface design.</p>
-                    <div class="flex flex-wrap gap-2 mt-auto">
-                        <span class="pill-blue">Figma</span> <span class="pill-blue">Tailwind CSS</span> <span class="pill-blue">Vite</span> <span class="pill-blue">TypeScript</span><span class="pill-blue">Vercel</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- HALAMAN BERIKUTNYA: 3 ORGANISASI -->
-    <section id="org" class="page-section max-w-7xl mx-auto">
-        <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-tighter italic">Leadership <span class="text-blue-500">Experience</span></h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="glass p-10 rounded-[3rem] border-t-4 border-blue-600">
-                <h4 class="font-black text-white text-xl uppercase mb-2">Secretary General</h4>
-                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Student Government Association (SGA) Cakrawala University (2026-PRESENT)</p>
-                <p class="text-xs text-slate-400 leading-relaxed italic">"Coordinated administrative operations across 7 divisions, ensuring efficient documentation, standardized processes, and organizational governance."</p>
-            </div>
-            <div class="glass p-10 rounded-[3rem] border-t-4 border-slate-700">
-                <h4 class="font-black text-white text-xl uppercase mb-2">Vice Head of PHDD</h4>
-                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Tax Center IPB University Vocational School (2022-2023)</p>
-                <p class="text-xs text-slate-400 leading-relaxed italic">"Led publication and communication activities for public outreach, strengthened collaboration with campus stakeholders for tax seminars."</p>
-            </div>
-            <div class="glass p-10 rounded-[3rem] border-t-4 border-slate-700">
-                <h4 class="font-black text-white text-xl uppercase mb-2">External Affairs</h4>
-                <p class="text-blue-500 text-[10px] font-black mb-6 uppercase tracking-widest">Student Council IPB University Vocational School (2022-2023)</p>
-                <p class="text-xs text-slate-400 leading-relaxed italic">"Managed social media content planning, designed promotional materials, and strengthened organizational outreach across multiple platforms."</p>
-            </div>
-        </div>
-    </section>
-
-<!-- HALAMAN BERIKUTNYA: CORE COMPETENCIES (BUBBLE CATEGORIZED) -->
-    <section id="skills" class="page-section max-w-7xl mx-auto flex flex-col justify-center px-4 py-20">
-        <h2 class="text-4xl font-black mb-20 text-center uppercase tracking-tighter italic">Core <span class="text-blue-600">Competencies</span></h2>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-            
-            <!-- Hard Skills Card -->
-            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
-                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
-                    <span>Hard Skills</span>
-                    <span class="text-[10px] text-slate-500 normal-case font-normal">Technical Expertise</span>
+                <h3 class="font-extrabold text-base sm:text-lg text-inkLight dark:text-white leading-snug mb-1">
+                  {{ org.shortName }}
                 </h3>
-                
-                <div class="space-y-6">
-                    <!-- Sub 1 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span> UI/UX Design & Research
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">UI/UX Design</span> <span class="pill-blue">User Research</span> <span class="pill-blue">User Persona</span> <span class="pill-blue">User Journey Mapping</span> <span class="pill-blue">User Flow</span> <span class="pill-blue">Information Architecture</span> <span class="pill-blue">Wireframing</span> <span class="pill-blue">Low- & High-Fidelity Prototyping</span> <span class="pill-blue">Usability Testing</span> <span class="pill-blue">Design Iteration</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Sub 2 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Product & Project Management
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">Product Requirement Analysis</span> <span class="pill-blue">Product Documentation</span>
-                        </div>
-                    </div>
-
-                    <!-- Sub 3 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Copywriting & Digital Strategy
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">UI Copywriting</span> <span class="pill-blue">Content Writing</span> <span class="pill-blue">Copywriting</span> <span class="pill-blue">Social Media Content Planning</span> <span class="pill-blue">Graphic Design</span> <span class="pill-blue">Visual Branding</span>
-                        </div>
-                    </div>
-                </div>
+                <p class="font-mono text-[10px] font-bold text-accentVermilion uppercase tracking-wider mb-1">
+                  {{ org.role }}
+                </p>
+                <p class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">
+                  {{ org.period }} &bull; {{ lang === 'id' ? 'Klik untuk detail →' : 'Click for details →' }}
+                </p>
+              </button>
             </div>
+          </div>
 
-            <!-- Soft Skills Card -->
-            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
-                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
-                    <span>Soft Skills</span>
-                    <span class="text-[10px] text-slate-500 normal-case font-normal">Core Mindset</span>
-                </h3>
-                
-                <div class="space-y-6">
-                    <!-- Sub 1 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Strategic & Product Thinking
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">User-Centered Thinking</span> <span class="pill-blue">Product Thinking</span> <span class="pill-blue">Problem Solving</span> <span class="pill-blue">Analytical Thinking</span> <span class="pill-blue">Critical Thinking</span> <span class="pill-blue">Creativity</span> <span class="pill-blue">Attention to Detail</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Sub 2 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Management & Communication
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">Cross-Functional Collaboration</span> <span class="pill-blue">Stakeholder Communication</span> <span class="pill-blue">Communication</span> <span class="pill-blue">Project Coordination</span> <span class="pill-blue">Leadership</span> <span class="pill-blue">Time Management</span> <span class="pill-blue">Adaptability</span> <span class="pill-blue">Presentation & Storytelling</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tools Card -->
-            <div class="glass p-8 rounded-[2.5rem] border border-slate-800/60 relative overflow-hidden group hover:border-blue-500/30 transition duration-500">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
-                <h3 class="text-blue-500 font-black uppercase text-xs mb-8 tracking-[0.2em] border-b border-blue-500/10 pb-4 flex items-center justify-between">
-                    <span>Tools</span>
-                    <span class="text-[10px] text-slate-500 normal-case font-normal">Software & Systems</span>
-                </h3>
-                
-                <div class="space-y-6">
-                    <!-- Sub 1 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Design & Creative Suite
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">Figma</span> <span class="pill-blue">Canva</span> <span class="pill-blue">Excalidraw</span> <span class="pill-blue">CorelDRAW</span> <span class="pill-blue">Adobe InDesign</span> <span class="pill-blue">CapCut</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Sub 2 -->
-                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-slate-800/40 hover:border-slate-700/60 transition duration-300">
-                        <p class="text-[11px] font-black text-slate-400 mb-3 uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Management & Production
-                        </p>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="pill-blue">Notion</span> <span class="pill-blue">Trello</span> <span class="pill-blue">Google Workspace</span> <span class="pill-blue">Microsoft Office</span> <span class="pill-blue">Meta Business Suite</span> <span class="pill-blue">Git</span> <span class="pill-blue">GitHub</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+          <!-- Bottom Row (08 - 11) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <button
+              v-for="(org, idx) in organizations.slice(7, 11)"
+              :key="org.id"
+              type="button"
+              @click="openOrgModal(org)"
+              :class="[
+                'w-full text-left rounded-[1.5rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-5 shadow-soft hover:border-accentVermilion hover:scale-[1.02] transition-all cursor-pointer',
+                idx % 2 === 0 ? 'lg:rotate-1' : 'lg:-rotate-1'
+              ]"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+                  {{ String(idx + 8).padStart(2, '0') }} // ORG
+                </span>
+                <span
+                  class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold text-white"
+                  :style="{ backgroundColor: org.accent }"
+                >
+                  {{ org.shortName.split(' ')[0].toUpperCase() }}
+                </span>
+              </div>
+              <h3 class="font-extrabold text-base text-inkLight dark:text-white leading-snug mb-1">
+                {{ org.shortName }}
+              </h3>
+              <p class="font-mono text-[10px] font-bold text-accentVermilion uppercase tracking-wider mb-1">
+                {{ org.role }}
+              </p>
+              <p class="font-mono text-[10px] text-mutedLight dark:text-mutedDark">
+                {{ org.period }} &bull; {{ lang === 'id' ? 'Klik untuk detail →' : 'Click for details →' }}
+              </p>
+            </button>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- FINAL PAGE: CLOSING (SOCIAL LOGOS) -->
-    <section class="page-section flex flex-col items-center justify-center text-center px-4 py-24 relative overflow-hidden">
-        <!-- Efek pencahayaan latar belakang abstrak halus -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <!-- Education Section -->
+      <section id="education" class="py-20 sm:py-28 border-b border-borderLight/60 dark:border-borderDark/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal-up">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-accentVermilion block mb-2">
+                {{ lang === 'id' ? '06 / PENDIDIKAN' : '06 / EDUCATION' }}
+              </span>
+              <h2 class="font-extrabold text-3xl sm:text-5xl text-inkLight dark:text-white tracking-tight">
+                <template v-if="lang === 'id'">Pendidikan &amp; <span class="text-accentVermilion">Kredensial Akademik</span></template>
+                <template v-else>Education &amp; <span class="text-accentVermilion">Academic Credentials</span></template>
+              </h2>
+            </div>
+          </div>
 
-        <!-- Kalimat ajakan diubah menjadi lebih interaktif, bersih, dan modern tanpa garis bawah kaku -->
-        <h2 class="text-5xl md:text-[6.5rem] font-black mb-16 tracking-tighter uppercase italic leading-[0.95]">
-            Have an Idea? <br><span class="text-blue-600">Let's Connect.</span>
-        </h2>
-        
-        <div class="flex flex-wrap justify-center gap-8 md:gap-12 mb-20 relative z-10">
-            <!-- LinkedIn (Sudah diganti dengan SVG murni agar PASTI muncul) -->
-            <a href="https://linkedin.com/in/marshelinda-rukmana" target="_blank" class="flex flex-col items-center group">
-                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
-                    <svg class="w-8 h-8 fill-current text-white" viewBox="0 0 24 24">
-                        <path d="M22.23 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.2 0 22.23 0zM7.12 20.45H3.56V9H7.12v11.45zM5.34 7.43c-1.14 0-2.06-.92-2.06-2.06 0-1.14.92-2.06 2.06-2.06 1.14 0 2.06.92 2.06 2.06 0 1.14-.92 2.06-2.06 2.06zm15.11 13.02h-3.56v-5.6c0-1.34-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.7H9.33V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29z"/>
-                    </svg>
-                </div>
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">LinkedIn</span>
-            </a>
+          <div class="border-t border-borderLight dark:border-borderDark">
+            <button
+              v-for="(edu, idx) in educations"
+              :key="edu.id"
+              type="button"
+              @click="openEduModal(edu)"
+              class="w-full group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 border-b border-borderLight dark:border-borderDark text-left transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02] cursor-pointer"
+            >
+              <div class="flex items-center gap-6 sm:gap-10 min-w-0">
+                <span class="font-mono text-xs font-bold text-mutedLight dark:text-mutedDark shrink-0">
+                  0{{ idx + 1 }}
+                </span>
+                <h3
+                  :class="[
+                    'font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight transition-colors',
+                    idx === 0
+                      ? 'text-[#3B82F6] group-hover:text-accentVermilion'
+                      : 'text-inkLight dark:text-white group-hover:text-[#3B82F6]'
+                  ]"
+                >
+                  {{ edu.institution }}
+                </h3>
+              </div>
 
-            <!-- GitHub -->
-            <a href="https://github.com/marshelinda" target="_blank" class="flex flex-col items-center group">
-                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
-                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.472-4.041-1.472-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </div>
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">GitHub</span>
-            </a>
-
-            <!-- Medium -->
-            <a href="https://medium.com/@marshelinda03" target="_blank" class="flex flex-col items-center group">
-                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
-                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.82 6.82 0 1113.54 12zM20.96 12c0 3.54-1.51 6.41-3.38 6.41s-3.38-2.87-3.38-6.41 1.51-6.41 3.38-6.41 3.38 2.87 3.38 6.41zM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75 1.19 2.58 1.19 5.75z"/></svg>
-                </div>
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">Medium</span>
-            </a>
-
-            <!-- Email Me -->
-            <a href="mailto:marshelindarukmana@cakrawala.ac.id" target="_blank" class="flex flex-col items-center group">
-                <div class="w-20 h-20 glass rounded-3xl flex items-center justify-center group-hover:bg-blue-600 transition duration-500 mb-4 shadow-xl border border-slate-800/40 group-hover:border-blue-500">
-                    <i data-lucide="mail" class="w-8 h-8"></i>
-                </div>
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-40 group-hover:opacity-100 transition duration-300">Email Me</span>
-            </a>
+              <div class="flex items-center justify-between sm:justify-end gap-6 sm:gap-8 pl-11 sm:pl-0 shrink-0">
+                <span class="font-mono text-xs text-inkLight/80 dark:text-white/70">
+                  {{ edu.degree }} &bull; {{ edu.locationPeriod.split('·')[1]?.trim() || edu.locationPeriod }}
+                </span>
+                <span class="w-11 h-11 rounded-full border border-borderLight dark:border-borderDark flex items-center justify-center font-mono text-lg text-inkLight dark:text-white group-hover:bg-inkLight group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-inkLight group-hover:rotate-90 transition-all shrink-0">
+                  +
+                </span>
+              </div>
+            </button>
+          </div>
         </div>
-        <p class="text-[9px] text-slate-600 font-bold tracking-[0.8em] uppercase pt-16 border-t border-slate-900 w-full max-w-4xl relative z-10">MARSHELINDARUKMANA &bull; 2026</p>
-    </section>
+      </section>
 
-    <script>
-        lucide.createIcons();
-    </script>
+      <!-- Contact Section -->
+      <section id="contact" class="relative overflow-hidden pt-20 pb-8 sm:pt-24 sm:pb-10">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 text-center reveal-up">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-accentVermilion block mb-4">
+            {{ lang === 'id' ? 'SIAP BERKOLABORASI?' : 'READY TO COLLABORATE?' }}
+          </span>
+
+          <h2 class="font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.1] text-inkLight dark:text-white mb-5">
+            <template v-if="lang === 'id'">
+              Mari bangun <span class="font-serif italic font-normal text-accentVermilion">pengalaman digital</span><br />berikutnya bersama.
+            </template>
+            <template v-else>
+              Let's build your next<br />
+              <span class="font-serif italic font-normal text-accentVermilion">digital experience</span> together.
+            </template>
+          </h2>
+
+          <p class="text-sm sm:text-base text-mutedLight dark:text-mutedDark max-w-xl mx-auto mb-12">
+            <template v-if="lang === 'id'">
+              Terbuka untuk kolaborasi di bidang <strong class="text-inkLight dark:text-white">UI/UX Design</strong>, <strong class="text-inkLight dark:text-white">Project Coordination</strong>, dan <strong class="text-inkLight dark:text-white">Creative &amp; Digital Content</strong>.
+            </template>
+            <template v-else>
+              Open for collaborations in <strong class="text-inkLight dark:text-white">UI/UX Design</strong>, <strong class="text-inkLight dark:text-white">Project Coordination</strong>, and <strong class="text-inkLight dark:text-white">Creative &amp; Digital Content</strong>.
+            </template>
+          </p>
+
+          <!-- Collaboration Pass -->
+          <button
+            type="button"
+            @click="isInquiryOpen = true"
+            class="group relative mx-auto mb-6 w-full max-w-[480px] aspect-[16/10] rounded-[1.75rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-7 sm:p-9 text-left shadow-soft -rotate-2 hover:rotate-0 hover:scale-[1.03] hover:border-accentVermilion transition-all duration-500 flex flex-col justify-between overflow-hidden cursor-pointer"
+          >
+            <div class="relative z-10 flex items-start justify-between">
+              <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-mutedLight dark:text-mutedDark leading-relaxed">
+                <span class="block text-inkLight dark:text-white font-bold">COLLABORATION PASS // 26</span>
+                <span>@MARSHELINDA</span>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>OPEN TO WORK</span>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex items-end justify-between gap-4">
+              <div>
+                <h3 class="font-serif italic text-3xl sm:text-4xl text-inkLight dark:text-white leading-none mb-2">
+                  Marshelinda Rukmana
+                </h3>
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-mutedLight dark:text-mutedDark">
+                  UI/UX &bull; Project Coord &bull; Digital Content
+                </p>
+              </div>
+              <span class="w-11 h-11 rounded-full bg-surfaceLight dark:bg-white/10 border border-borderLight dark:border-borderDark flex items-center justify-center font-mono text-sm font-bold text-inkLight dark:text-white group-hover:bg-accentVermilion group-hover:text-white group-hover:border-accentVermilion transition-colors shrink-0">
+                ↗
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 border-t border-borderLight/60 dark:border-borderDark/60 text-center">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-mutedLight dark:text-mutedDark">
+        &copy; Marshelinda — Portfolio
+      </p>
+    </footer>
+
+    <!-- Modal: CV Preview -->
+    <div
+      v-if="isCvModalOpen"
+      @click.self="closeCvModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="CV Preview"
+    >
+      <div class="relative w-full max-w-3xl flex flex-col items-center">
+        <button
+          @click="closeCvModal"
+          type="button"
+          class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-accentVermilion text-white border border-white/25 flex items-center justify-center font-bold transition-colors cursor-pointer"
+          aria-label="Close CV Preview"
+        >
+          ✕
+        </button>
+
+        <div class="w-full max-w-2xl h-10 rounded-t-2xl bg-gradient-to-b from-[#2E2E34] to-[#18181B] border-x border-t border-white/15 shadow-2xl flex items-center justify-between px-5 z-20">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-accentVermilion animate-pulse"></span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
+              TYPEWRITER // CV_MARSHELINDA_RUKMANA.PDF
+            </span>
+          </div>
+          <span class="font-mono text-[10px] font-bold text-white/50">A4 PREVIEW</span>
+        </div>
+
+        <div class="w-full max-w-[96%] bg-[#0F0F12] h-2.5 z-20 shadow-inner rounded-b-sm"></div>
+
+        <div class="w-full max-w-[94%] h-[68vh] bg-[#FAF8F3] border-x border-b border-black/20 shadow-2xl typewriter-paper z-10 overflow-hidden rounded-b-lg">
+          <iframe
+            src="CV.pdf"
+            type="application/pdf"
+            class="w-full h-full border-0"
+            title="CV Marshelinda Rukmana PDF Preview"
+          >
+            <div class="p-8 text-center font-mono text-xs text-[#181818]">
+              <p class="mb-4">
+                {{ lang === 'id' ? 'Preview PDF tidak didukung di browser ini.' : 'PDF preview is not supported in this browser.' }}
+              </p>
+              <a
+                href="CV.pdf"
+                target="_blank"
+                rel="noopener"
+                class="inline-block px-5 py-2.5 rounded-full bg-accentVermilion text-white font-bold uppercase"
+              >
+                {{ lang === 'id' ? 'Buka File PDF ↗' : 'Open PDF File ↗' }}
+              </a>
+            </div>
+          </iframe>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3 z-20">
+          <a
+            href="CV.pdf"
+            download="CV.pdf"
+            @click="showToast('Downloading CV.pdf...')"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accentVermilion hover:opacity-90 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg transition-all"
+          >
+            <span>{{ lang === 'id' ? 'Unduh CV (PDF) ↓' : 'Download CV (PDF) ↓' }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Skill Folder Dossier -->
+    <transition name="folder-popup">
+      <div
+        v-if="activeFolder && skills[activeFolder]"
+        @click.self="activeFolder = null"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Skill Folder Dossier"
+      >
+        <div class="folder-popup-card relative w-full max-w-5xl max-h-[88vh] rounded-[2rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark shadow-2xl overflow-hidden flex flex-col">
+          <div class="bg-inkLight text-white px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-4 shrink-0">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-accentVermilion"></span>
+              <span class="font-extrabold text-xl sm:text-2xl">{{ skills[activeFolder].title }}</span>
+            </div>
+            <button
+              @click="activeFolder = null"
+              type="button"
+              class="font-mono text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full border border-white/25 hover:bg-accentVermilion hover:border-accentVermilion transition-colors cursor-pointer"
+            >
+              {{ lang === 'id' ? 'Tutup Folder ×' : 'Close Folder ×' }}
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-10 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+                  {{ lang === 'id' ? 'Rincian Kemahiran' : 'Proficiency Breakdown' }}
+                </span>
+                <span class="font-mono text-xs font-bold text-inkLight dark:text-white">100%</span>
+              </div>
+              <div class="space-y-4">
+                <div v-for="s in skills[activeFolder].items" :key="s.code" class="flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-accentBlue text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    {{ s.code }}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="font-bold text-sm text-inkLight dark:text-white truncate">{{ s.name }}</span>
+                      <span :class="['font-mono text-[11px] font-bold uppercase tracking-wider shrink-0', s.level === 'Advanced' ? 'text-accentBlueBright' : 'text-mutedLight dark:text-mutedDark']">
+                        {{ s.level }}
+                      </span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-accentBlueBright transition-all duration-700" :style="{ width: s.bar + '%' }"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between h-full lg:pl-6 lg:border-l border-black/10 dark:border-white/10 space-y-6">
+              <div class="p-5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                <p class="font-bold text-base text-inkLight dark:text-white leading-relaxed">
+                  “{{ skills[activeFolder].note }}”
+                </p>
+              </div>
+              <div class="p-6 rounded-2xl bg-slate-100 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-inkLight dark:text-white block mb-4">
+                  Tools &amp; Software Stack
+                </span>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div
+                    v-for="tool in skills[activeFolder].tools"
+                    :key="tool"
+                    class="flex flex-col items-center justify-center gap-2 p-3 rounded-xl bg-cardLight dark:bg-[#191D26] border border-black/10 dark:border-white/10 shadow-sm hover:-translate-y-1 transition-transform text-center"
+                  >
+                    <span v-html="toolLogos[tool] || ''"></span>
+                    <span class="font-mono text-[10px] font-bold text-inkLight dark:text-white leading-tight">{{ tool }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- Modal: Get in Touch -->
+    <div
+      v-if="isInquiryOpen"
+      @click.self="isInquiryOpen = false"
+      class="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm p-4 overflow-y-auto"
+    >
+      <div class="relative w-full max-w-2xl rounded-[2rem] bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark p-6 sm:p-8 shadow-2xl my-8">
+        <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-borderLight dark:border-borderDark">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accentVermilion block mb-1">
+              {{ lang === 'id' ? 'HUBUNGI SAYA' : 'GET IN TOUCH' }}
+            </span>
+            <h3 class="font-extrabold text-2xl sm:text-3xl text-inkLight dark:text-white">
+              {{ lang === 'id' ? 'Mari Berkolaborasi!' : "Let's Collaborate!" }}
+            </h3>
+          </div>
+          <button
+            type="button"
+            @click="isInquiryOpen = false"
+            class="w-10 h-10 rounded-full border border-borderLight dark:border-borderDark flex items-center justify-center text-inkLight dark:text-white hover:bg-accentVermilion hover:text-white hover:border-accentVermilion transition-colors cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="mb-6">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-mutedLight dark:text-mutedDark block mb-3">
+            {{ lang === 'id' ? 'Saluran Langsung' : 'Direct Channels' }}
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <a
+              href="https://www.linkedin.com/in/marshelinda-rukmana/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark hover:border-accentVermilion text-xs font-bold text-inkLight dark:text-white transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/marshelinda"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark hover:border-accentVermilion text-xs font-bold text-inkLight dark:text-white transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://medium.com/@marshelinda03"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark hover:border-accentVermilion text-xs font-bold text-inkLight dark:text-white transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
+              </svg>
+              <span>Medium</span>
+            </a>
+
+            <a
+              href="mailto:marshelinda03@gmail.com"
+              class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark hover:border-accentVermilion text-xs font-bold text-inkLight dark:text-white transition-all"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <form @submit.prevent="submitInquiry" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="font-mono text-[10px] font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark block mb-1.5">
+                {{ lang === 'id' ? 'Nama *' : 'Name *' }}
+              </label>
+              <input
+                v-model="inquiry.name"
+                type="text"
+                required
+                :placeholder="lang === 'id' ? 'Nama kamu' : 'Your name'"
+                class="w-full px-4 py-2.5 rounded-xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark text-sm text-inkLight dark:text-white focus:outline-none focus:border-accentVermilion"
+              />
+            </div>
+            <div>
+              <label class="font-mono text-[10px] font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark block mb-1.5">Email *</label>
+              <input
+                v-model="inquiry.email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full px-4 py-2.5 rounded-xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark text-sm text-inkLight dark:text-white focus:outline-none focus:border-accentVermilion"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="font-mono text-[10px] font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark block mb-2">
+              {{ lang === 'id' ? 'Lingkup Kolaborasi (Pilih satu atau lebih)' : 'Collaboration Scope (Select one or more)' }}
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button
+                v-for="scope in ['UI/UX Design', 'Project Coordination', 'Creative & Digital Content']"
+                :key="scope"
+                type="button"
+                @click="toggleScope(scope)"
+                :class="[
+                  'px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold border transition-all cursor-pointer',
+                  inquiry.scopes.includes(scope)
+                    ? 'bg-accentVermilion border-accentVermilion text-white'
+                    : 'bg-surfaceLight dark:bg-white/5 border-borderLight dark:border-borderDark text-inkLight dark:text-white hover:border-accentVermilion'
+                ]"
+              >
+                {{ scope }}
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="font-mono text-[10px] font-bold uppercase tracking-wider text-mutedLight dark:text-mutedDark block mb-1.5">
+              {{ lang === 'id' ? 'Pesan *' : 'Message *' }}
+            </label>
+            <textarea
+              v-model="inquiry.message"
+              rows="3"
+              required
+              :placeholder="lang === 'id' ? 'Ceritakan tentang proyek, timeline, atau ide kolaborasimu...' : 'Tell me about your project, timeline, or collaboration idea...'"
+              class="w-full px-4 py-2.5 rounded-xl bg-surfaceLight dark:bg-white/5 border border-borderLight dark:border-borderDark text-sm text-inkLight dark:text-white focus:outline-none focus:border-accentVermilion resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 rounded-full bg-accentVermilion hover:opacity-90 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg transition-all cursor-pointer"
+          >
+            {{ lang === 'id' ? 'Kirim Pesan Kolaborasi →' : 'Send Collaboration Message →' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Detail -->
+    <div
+      v-if="detailModal.open"
+      @click.self="detailModal.open = false"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-4xl max-h-[90vh] bg-cardLight dark:bg-cardDark text-inkLight dark:text-white rounded-[2rem] border border-black/15 dark:border-white/15 shadow-2xl flex flex-col overflow-hidden">
+        <div class="px-6 sm:px-8 py-5 bg-slate-50 dark:bg-[#171A23] border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="shrink-0 font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accentBlue/15 text-accentBlueBright">
+              {{ detailModal.badge }}
+            </span>
+            <h3 class="font-extrabold text-xl sm:text-2xl truncate">{{ detailModal.title }}</h3>
+          </div>
+          <button
+            @click="detailModal.open = false"
+            type="button"
+            class="w-10 h-10 rounded-full border border-black/15 dark:border-white/20 hover:bg-accentBlue hover:text-white flex items-center justify-center font-bold transition-colors shrink-0 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="p-6 sm:p-10 overflow-y-auto space-y-6" v-html="detailModal.html"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div :class="['fixed bottom-6 right-6 z-50 transition-all duration-300 bg-[#12141A] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-3 font-mono text-xs font-bold', toast.visible ? 'translate-y-0 opacity-100' : 'translate-y-24 opacity-0 pointer-events-none']">
+      <span class="w-2.5 h-2.5 rounded-full bg-accentBlueBright"></span>
+      <span>{{ toast.message }}</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

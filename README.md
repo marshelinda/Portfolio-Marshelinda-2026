@@ -1,64 +1,78 @@
 # 💻 Marshelinda's Personal Portfolio
 
-Welcome to my personal portfolio repository! This website is built to showcase my professional journey, creative works, and core competencies bridging the gap between user experience, product strategy, and impactful design.
+Welcome to my personal portfolio repository! This website is built to showcase my professional journey, internship experiences, organizational leadership, and 13 curated projects bridging **UI/UX Design**, **Project Coordination**, and **Creative & Digital Content**.
 
-🚀 **Live Preview:** https://portfolio-marshelinda-2026.vercel.app/
+🚀 **Live Preview:** [https://portfolio-marshelinda-2026.vercel.app/](https://portfolio-marshelinda-2026.vercel.app/)
+
+---
+
+## ✨ Key Features
+
+- **Bilingual Support (EN / ID):** Dynamic language switcher powered by a structured `PORTFOLIO_DATA_I18N` dataset covering all sections and detail modals.
+- **Dark & Light Mode:** Persistent theme switching using Tailwind CSS `darkMode: 'class'` and `localStorage`.
+- **Interactive UI Components:**
+  - Animated background & intro loader with smooth transitions.
+  - Draggable & flippable committee **ID Lanyard** with spring physics.
+  - **3D Interactive Skill Folders** with proficiency breakdowns and tool stacks.
+  - Dual-view **Projects Gallery** (3D Coverflow Carousel & Responsive Grid).
+  - **CV Preview Modal** (A4 typewriter-style preview & download).
+  - Direct collaboration **Inquiry Modal** with scope selection & readiness indicator.
+- **Fully Responsive Navigation:** Desktop floating pill navbar that seamlessly adapts into a mobile-friendly **hamburger menu** on smaller screens.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Core:** HTML5, CSS3, JavaScript (ES6+)
+- **Framework:** Vue.js 3 (CDN)
+- **Styling:** Tailwind CSS (CDN) + Custom CSS (`style.css`)
+- **Typography:** Plus Jakarta Sans & Space Mono (Google Fonts)
 
 ---
 
 ## 🎯 Core Focus Areas
+
 I specialize in creating meaningful digital experiences and managing product lifecycles with a strong emphasis on:
-*   **UI/UX Design & Research** — Crafting user-centered interfaces from research to high-fidelity prototypes.
-*   **Project Management** — Analyzing requirements and documenting seamless product development flows.
-*   **Copywriting & Digital Strategy** — Shaping compelling narratives and planning strategic digital contents.
-*   **Graphic Design** — Establishing cohesive visual branding and impactful assets.
+- **UI/UX Design & Research** — User research, persona & journey mapping, wireframing, prototyping, usability testing, and design iteration.
+- **Project Coordination** — Project planning, timeline management, stakeholder communication, documentation, and cross-functional collaboration.
+- **Creative & Digital Content** — Copywriting, content planning, social media management, graphic design, and visual branding.
 
 ---
 
-## 🛠️ Core Competencies
+## 📂 Featured Projects (13 Total)
 
-### 🧠 Hard Skills
-*   **UI/UX Design & Research:** User Research, User Persona, User Journey Mapping, User Flow, Information Architecture, Wireframing, Low- & High-Fidelity Prototyping, Usability Testing, Design Iteration.
-*   **Product & Project Management:** Product Requirement Analysis, Product Documentation.
-*   **Copywriting & Digital Strategy:** UI Copywriting, Content Writing, Copywriting, Social Media Content Planning, Graphic Design, Visual Branding.
+Here are some of the key projects showcased in this portfolio:
 
-### 🌟 Soft Skills
-*   **Strategic & Product Thinking:** User-Centered Thinking, Product Thinking, Problem Solving, Analytical Thinking, Critical Thinking, Creativity, Attention to Detail.
-*   **Management & Communication:** Cross-Functional Collaboration, Stakeholder Communication, Communication, Project Coordination, Leadership, Time Management, Adaptability, Presentation & Storytelling.
-
-### 🧰 Tools & Technologies
-*   **Design & Creative:** Figma, Canva, Excalidraw, CorelDRAW, Adobe InDesign, CapCut.
-*   **Management & Production:** Notion, Trello, Google Workspace, Microsoft Office, Meta Business Suite, Git, GitHub.
+1. **Educational Mobile App** (*UI/UX Design*) — Interactive mobile learning app with structured modules, quizzes, and student-friendly microcopy.
+2. **Shell App Redesign** (*UI/UX Design*) — Mobile interface redesign simplifying fuel station services and loyalty rewards navigation.
+3. **Personal Portfolio Website** (*Web Development & UI/UX*) — This responsive Vue 3 & Tailwind CSS portfolio featuring 3D folders, coverflow gallery, and bilingual support.
+4. **AttriGuard** (*AI & Data-Driven App*) — Employee attrition monitoring & risk analysis system combining Forward Chaining, Firebase, and LLM.
+5. **MoodBite** (*UI/UX Design*) — Mood-based culinary recommendation app with an emotional check-in flow.
+6. **Task Manager** (*Web App Dev*) — Daily task & priority management app with authentication, full CRUD, and database integration.
+7. **INVOKU** (*Full-Stack Web Dev*) — Full-stack inventory & stock monitoring dashboard with Vue 3 frontend and FastAPI REST backend.
 
 ---
 
-## 📂 Featured Projects
+## 📁 Project Structure
 
-Here are some of the key projects featured in this portfolio:
+```text
+├── index.html   # Main structure, responsive navbar, sections & modals
+├── style.css    # Custom animations, v-cloak, lanyard & folder styles
+├── app.js       # Vue 3 app logic, i18n switching, physics & modals
+├── data.js      # Bilingual portfolio dataset (PORTFOLIO_DATA_I18N)
+└── CV.pdf       # Resume preview & download asset
 
-1.  **Shell App Redesign**
-    *   *Description:* A UI/UX redesign initiative aimed at improving usability, visual appeal, and modernizing the interface navigation flow.
-    *   *Tools:* Excalidraw, Figma.
-2.  **Bone Government Website Redesign**
-    *   *Description:* A website redesign project for the Bone Regency Government, focused on accessibility, visual consistency, and citizen-friendly navigation.
-    *   *Tech Stack:* Figma, React, Tailwind CSS, Vite, TypeScript.
-3.  **Pokémon Interactive Website**
-    *   *Description:* A web-based application designed to showcase various Pokémon with interactive features such as search, sorting, and details.
-    *   *Tech Stack:* Figma, Tailwind CSS, Vite, TypeScript.
-4.  **Personal Portfolio Website**
-    *   *Description:* This very website! Designed to showcase creative works and skills through a modern Bento-Box UI design.
-    *   *Tech Stack:* Figma, React, Tailwind CSS, Vite, TypeScript, Next.js.
+```
 
 ---
 
 ## 📫 Let's Connect!
 
-I am always open to discussing new ideas, opportunities, or collaborations. Feel free to reach out through any of the channels below:
+I am always open to discussing new ideas, internships, or collaborations. Feel free to reach out through any of the channels below:
 
-*   **LinkedIn:** [linkedin.com/in/marshelinda-rukmana](https://linkedin.com/in/marshelinda-rukmana)
-*   **Medium:** [@marshelinda03](https://medium.com/@marshelinda03)
-*   **GitHub:** [github.com/marshelinda](https://github.com/marshelinda)
-*   **Email:** marshelindarukmana@cakrawala.ac.id
+* **LinkedIn:** [linkedin.com/in/marshelinda-rukmana](https://www.linkedin.com/in/marshelinda-rukmana/)
+* **GitHub:** [github.com/marshelinda](https://github.com/marshelinda)
+* **Medium:** [@marshelinda03](https://medium.com/@marshelinda03)
+* **Email:** marshelinda03@gmail.com
 
 ---
-<p align="center">Designed & Coded with 💙 by Marshelinda Rukmana © 2026</p>
